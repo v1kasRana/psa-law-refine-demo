@@ -1,8 +1,12 @@
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.cursor-gradient { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; background: radial-gradient(circle 260px at var(--cursor-x, -500px) var(--cursor-y, -500px), rgba(232,117,36,.13) 0%, rgba(232,117,36,.05) 42%, transparent 76%); transition: opacity .25s ease; }
+.site-motion-scope.has-cursor-position .cursor-gradient { opacity: 1; }
 .rb-spotlight-card { position: relative; isolation: isolate; overflow: hidden; }
-.rb-spotlight-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; z-index: 0; background: radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(190,153,79,.16),transparent 68%); }
+.rb-spotlight-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s ease; z-index: 0; background: radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(232,117,36,.16),transparent 68%); }
 .rb-spotlight-card:hover::after { opacity: 1; }
 .rb-spotlight-card > * { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .cursor-gradient { display: block; } }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-gradient { display: none; } }
 @media (prefers-reduced-motion: reduce) { html.lenis, html.lenis body { scroll-behavior: auto !important; } *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
