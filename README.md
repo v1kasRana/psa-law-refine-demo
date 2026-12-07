@@ -2,19 +2,9 @@
 
 This package is prepared for local inspection and testing in Visual Studio Code.
 
-## Important: no email credentials or email backend
+## Contact enquiry email
 
-This version does **not** send website enquiries by email.
-
-- No SMTP username or password is required.
-- No mail API or mail provider is configured.
-- No email-sending endpoint exists.
-- Nodemailer, dotenv and the contact API rate-limit dependency have been removed.
-- The contact form fields are disabled and display a clear notice.
-- Visitors can still use the published `tel:` and `mailto:` links to contact the firm using their own phone/email application.
-- The website does not store form submissions.
-
-The public email address shown on the website is ordinary contact information, not an application credential. It is separate from SMTP credentials.
+The Contact Us form sends enquiries through the Express API and server-side SMTP to the firm's configured recipient. SMTP credentials must only be set in a private `.env` file or the deployment environment; never put them in frontend code or a `VITE_` variable. The tracked `.env.example` contains placeholders and is not loaded by the server.
 
 ## Requirements
 
@@ -52,15 +42,16 @@ The public email address shown on the website is ordinary contact information, n
    npm run build
    ```
 
-8. Start the production server locally:
+8. For development, copy `.env.example` to `.env`, set the SMTP credentials, then start both the API and Vite:
 
    ```bash
-   npm start
+   cp .env.example .env
+   npm run dev
    ```
 
-9. Open `http://localhost:5000` in your browser.
+   Open the Vite URL shown in the terminal (normally `http://localhost:5173`). `npm run dev` starts the API on port 5000 and proxies `/api` requests to it. Do not start only `npm run dev:web` if you need form submissions.
 
-For hot-reload development instead, use `npm run dev` and open the Vite URL shown in the terminal (normally `http://localhost:5173`). The Express production server is used to test clean routes, server-generated SEO metadata and HTTP status codes.
+For production, build the frontend with `npm run build`, set SMTP environment variables in the hosting provider, and run `npm start` behind the web server/reverse proxy.
 
 ## Automated checks
 
@@ -74,24 +65,24 @@ For hot-reload development instead, use `npm run dev` and open the Vite URL show
 - internal routes and anchor fragments resolve;
 - 404, legal pages, favicon files and social preview image exist;
 - HTTPS and security headers are configured;
-- no SMTP/mail credentials, Nodemailer dependency or `/api/contact` endpoint remains;
-- the contact form is disabled and does not submit data.
+- SMTP settings stay on the server and contact requests are rate limited;
+- contact submissions validate before attempting email delivery.
 
 The included test suite currently passes 11/11 tests in the source-check environment. The dependency installation did not complete in this environment, so the Vite production build still needs to be run locally. These source-level checks do not replace browser visual testing, a live TLS test or PageSpeed Insights.
 
-## Public environment variable (optional)
+## Environment variables
 
-You do not need to create a `.env` file to run this website.
-
-If you want Google Analytics 4, copy `.env.example` to `.env` and set:
+Copy `.env.example` to `.env` for local development. Set SMTP values in `.env` or your hosting provider's secret environment configuration:
 
 ```env
-VITE_GA4_MEASUREMENT_ID=G-XXXXXXXXXX
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-smtp-account
+SMTP_PASS=your-smtp-app-password
 ```
 
-This is a public GA4 Measurement ID, not a secret. Analytics is loaded only after a visitor accepts optional analytics cookies. Leave it blank to keep analytics disabled.
-
-Never add SMTP passwords, private API keys or other secrets to a `VITE_` variable. Vite exposes `VITE_` variables to the browser.
+`SMTP_FROM` is optional and defaults to `SMTP_USER`. `VITE_GA4_MEASUREMENT_ID` is optional and public; analytics loads only after a visitor accepts optional analytics cookies. Never commit `.env` or put SMTP passwords/private keys in `VITE_` variables.
 
 ## Routes
 

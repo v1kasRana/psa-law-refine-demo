@@ -1,15 +1,20 @@
+import "dotenv/config";
 import express from "express";
+import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
+import nodemailer from "nodemailer";
 import path from "node:path";
 import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { pageMeta, siteConfig } from "../src/data/siteData.js";
-
+import { validateContactPayload } from "./contactValidation.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
 const dist = path.resolve(__dirname, "../dist");
+const contactRecipient = "prabhjotsingh@psalawoffice.com";
+let smtpTransport;
 
 app.disable("x-powered-by");
 app.set("trust proxy", 1);
@@ -37,6 +42,110 @@ app.use((req, res, next) => {
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   res.setHeader("X-Permitted-Cross-Domain-Policies", "none");
   next();
+});
+
+const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { error: "Too many enquiries were submitted. Please try again later." }
+});
+
+function getSmtpTransport() {
+  const host = process.env.SMTP_HOST?.trim();
+  const user = process.env.SMTP_USER?.trim();
+  const pass = process.env.SMTP_PASS;
+  const port = Number(process.env.SMTP_PORT || 587);
+  const secureSetting = process.env.SMTP_SECURE?.trim().toLowerCase();
+
+  if (
+    !host ||
+    !user ||
+    !pass ||
+    !Number.isInteger(port) ||
+    port < 1 ||
+    port > 65535 ||
+    (secureSetting && !["true", "false"].includes(secureSetting))
+  ) {
+    return null;
+  }
+
+  if (!smtpTransport) {
+    smtpTransport = nodemailer.createTransport({
+      host,
+      port,
+      secure: secureSetting ? secureSetting === "true" : port === 465,
+      auth: { user, pass },
+      connectionTimeout: 10000,
+      greetingTimeout: 10000,
+      socketTimeout: 20000
+    });
+  }
+
+  return smtpTransport;
+}
+
+app.post(
+  "/api/contact",
+  contactLimiter,
+  express.json({ limit: "10kb" }),
+  async (req, res) => {
+    const result = validateContactPayload(req.body);
+    if (result.error) {
+      return res.status(400).json({ error: result.error });
+    }
+
+    const transport = getSmtpTransport();
+    if (!transport) {
+      return res.status(503).json({
+        error: "Enquiry email is temporarily unavailable. Please email the office directly."
+      });
+    }
+
+    const { fullName, email, phone, practiceArea, message } = result.data;
+    try {
+      await transport.sendMail({
+        from: {
+          name: "PSA Law Offices Website",
+          address: process.env.SMTP_FROM?.trim() || process.env.SMTP_USER.trim()
+        },
+        to: contactRecipient,
+        replyTo: email,
+        subject: "New website enquiry",
+        text: [
+          "A new enquiry was submitted through the PSA Law Offices website.",
+          "",
+          `Name: ${fullName}`,
+          `Email: ${email}`,
+          `Phone: ${phone}`,
+          `Practice area: ${practiceArea || "Not specified"}`,
+          "",
+          "Message:",
+          message
+        ].join("\n")
+      });
+    } catch (error) {
+      console.error("Contact form email delivery failed:", error?.code || "SMTP_ERROR");
+      return res.status(502).json({
+        error: "Your enquiry could not be sent. Please try again or email the office directly."
+      });
+    }
+
+    return res.status(200).json({
+      message: "Your enquiry has been sent. The office will be in touch."
+    });
+  }
+);
+
+app.use((error, req, res, next) => {
+  if (req.path === "/api/contact" && error?.type === "entity.too.large") {
+    return res.status(413).json({ error: "Your enquiry is too large to submit." });
+  }
+  if (req.path === "/api/contact" && error instanceof SyntaxError && "body" in error) {
+    return res.status(400).json({ error: "Submit your enquiry using a valid form." });
+  }
+  return next(error);
 });
 
 // Permanent redirects from the legacy static .html URLs.
@@ -69,6 +178,15 @@ async function getTemplate() {
 }
 function replaceTag(html, regex, replacement) {
   return html.replace(regex, replacement);
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 }
 function renderSeo(template, route, meta, isNotFound = false) {
   const title = meta?.title || "Page Not Found | PSA Law Offices";
@@ -105,5 +223,5 @@ app.get("*", async (req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`PSA Law Offices server listening on port ${PORT}`);
-  console.log("Online contact submissions are disabled; visitors can use the published phone/email links.");
+  console.log("Contact email delivery requires SMTP_HOST, SMTP_USER, and SMTP_PASS configuration.");
 });

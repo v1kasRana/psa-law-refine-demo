@@ -120,23 +120,32 @@ test("HTTPS and security headers are configured", async () => {
   assert.match(server, /Content-Security-Policy|contentSecurityPolicy/);
 });
 
-test("no email credentials, SMTP transport or online contact API remain", async () => {
+test("contact SMTP credentials remain server-side and submissions are rate limited", async () => {
   const server = await read("server/index.js");
   const packageJson = JSON.parse(await read("package.json"));
-  assert.doesNotMatch(server, /SMTP_|nodemailer|sendMail|\/api\/contact/i);
-  assert.ok(!("nodemailer" in packageJson.dependencies));
-  assert.ok(!("dotenv" in packageJson.dependencies));
-  assert.ok(!("express-rate-limit" in packageJson.dependencies));
-  assert.doesNotMatch(await read(".env.example"), /SMTP_|MAIL_PASS|TURNSTILE_SECRET/i);
+  const envExample = await read(".env.example");
+  assert.match(server, /nodemailer/);
+  assert.match(server, /\/api\/contact/);
+  assert.match(server, /contactRecipient = "prabhjotsingh@psalawoffice\.com"/);
+  assert.match(server, /contactLimiter/);
+  assert.match(envExample, /SMTP_HOST=/);
+  assert.match(envExample, /SMTP_USER=/);
+  assert.match(envExample, /SMTP_PASS=/);
+  assert.doesNotMatch(envExample, /VITE_SMTP_/);
+  assert.ok("nodemailer" in packageJson.dependencies);
+  assert.ok("dotenv" in packageJson.dependencies);
+  assert.ok("express-rate-limit" in packageJson.dependencies);
 });
 
-test("contact form is disabled and never sends or stores visitor input", async () => {
+test("contact page submits enquiries while the consultation modal stays disabled", async () => {
   const component = await read("src/components/ContactForm.jsx");
-  const server = await read("server/index.js");
+  const contactPage = await read("src/pages/contact.jsx");
+  const practicesPage = await read("src/pages/practices.jsx");
   assert.match(component, /disabled:\s*true/);
   assert.match(component, /Online enquiry submissions are currently disabled/);
-  assert.doesNotMatch(component, /fetch\(|XMLHttpRequest|sendBeacon/);
-  assert.doesNotMatch(server, /app\.post\(/);
+  assert.match(component, /fetch\("\/api\/contact"/);
+  assert.match(contactPage, /<ContactForm enabled>/);
+  assert.match(practicesPage, /<ContactForm className="" formId="consultForm">/);
 });
 
 test("analytics is consent-gated and key click events are instrumented", async () => {

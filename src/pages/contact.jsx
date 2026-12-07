@@ -155,7 +155,7 @@ export default function ContactPage() {
                 <p className="form-description">
                   {" Please provide a few details about your enquiry. Our team will get in touch with you. "}
                 </p>
-                <ContactForm>
+                <ContactForm enabled>
                   <div className="row g-3">
                     <div className="col-md-6">
                       <label className="form-label" htmlFor="contact-name">
