@@ -1,0 +1,155 @@
+
+	
+	/* Disclaimer Overlay */
+.disclaimer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(5, 20, 40, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Disclaimer Box */
+.disclaimer-box {
+    width: 100%;
+    max-width: 640px;
+    background: #fff;
+    padding: 38px 55px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.20);
+    animation: disclaimerFade 0.4s ease;
+}
+
+/* Logo */
+.disclaimer-logo {
+    margin-bottom: 28px;
+}
+
+.disclaimer-logo img {
+    max-width: 175px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+/* Heading */
+.disclaimer-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #17365b;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.disclaimer-heading span {
+    width: 28px;
+    height: 1px;
+    background: #b08a45;
+}
+
+/* Title */
+.disclaimer-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: #172d49;
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+
+/* Description */
+.disclaimer-box p {
+    color: #626b75;
+    font-size: 15px;
+    line-height: 1.65;
+    margin-bottom: 14px;
+}
+
+.disclaimer-box p strong {
+    color: #35465a;
+}
+
+/* Acceptance */
+.disclaimer-accept {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 22px;
+}
+
+.disclaimer-accept input {
+    width: 16px;
+    height: 16px;
+    margin-top: 5px;
+    flex-shrink: 0;
+    accent-color: #b08a45;
+    cursor: pointer;
+}
+
+.disclaimer-accept label {
+    color: #626b75;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+/* Enter Button */
+#enterWebsite {
+    background: #17365b;
+    color: #fff;
+    border: none;
+    padding: 13px 23px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+#enterWebsite i {
+    margin-left: 8px;
+}
+
+#enterWebsite:disabled {
+    background: #a9c4d8;
+    cursor: not-allowed;
+}
+
+#enterWebsite:not(:disabled):hover {
+    background: #b08a45;
+    transform: translateY(-2px);
+}
+
+/* Animation */
+@keyframes disclaimerFade {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .disclaimer-box {
+        padding: 28px 22px;
+    }
+
+    .disclaimer-box h2 {
+        font-size: 21px;
+    }
+
+    .disclaimer-box p {
+        font-size: 13px;
+    }
+
+    .disclaimer-logo img {
+        max-width: 145px;
+    }
+}
+	

@@ -1,0 +1,233 @@
+
+        /* Page-Specific Styles for Practice Areas matching common.css theme */
+        .page-header-band {
+            background-color: var(--ivory);
+            padding: 85px 0 70px;
+            border-bottom: 1px solid #ece5d8;
+        }
+        .page-header-band h1 {
+            font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+            color: var(--navy);
+            font-weight: 700;
+            margin: 10px 0 18px;
+        }
+        .page-header-band p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 1.02rem;
+            line-height: 1.65;
+        }
+
+        /* Alternating Practice Sections */
+        .practice-detail-row {
+            padding: 75px 0;
+            border-bottom: 1px solid #ece6da;
+        }
+        .practice-detail-row.bg-ivory {
+            background-color: var(--ivory);
+        }
+        .practice-detail-row.bg-white {
+            background-color: #ffffff;
+        }
+
+        /* Number + Icon Header */
+        .pa-meta-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        .pa-num {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+        .pa-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background-color: #f4ebd8;
+            color: var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+        .pa-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        .pa-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        /* Bullet List */
+        .pa-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 28px 0;
+        }
+        .pa-checklist li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+        .pa-checklist li::before {
+            content: "\F285"; /* Bootstrap Icon chevron-right */
+            font-family: "bootstrap-icons";
+            position: absolute;
+            left: 0;
+            top: 1px;
+            color: var(--gold);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        /* Case Highlight Card */
+        .case-highlight-box {
+            background: #ffffff;
+            border: 1px solid #e6dfd1;
+            border-left: 3.5px solid var(--gold);
+            border-radius: 6px;
+            padding: 20px 22px;
+            box-shadow: 0 4px 15px rgba(6, 29, 53, 0.03);
+        }
+        .bg-white .case-highlight-box {
+            background: var(--ivory);
+        }
+        .case-highlight-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+        .case-highlight-box p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--ink);
+            line-height: 1.6;
+        }
+
+        /* Right Column Cards */
+        .testimonial-card {
+            background-color: var(--navy);
+            color: #ffffff;
+            border-radius: 8px;
+            padding: 32px 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(6, 29, 53, 0.12);
+        }
+        .quote-icon {
+            color: var(--gold);
+            font-size: 2rem;
+            line-height: 1;
+            margin-bottom: 12px;
+            display: block;
+        }
+        .testimonial-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.65;
+            color: #f3f6f9;
+            margin-bottom: 18px;
+        }
+        .testimonial-author {
+            font-size: 0.8rem;
+            color: var(--gold2);
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* Partner Profile Card */
+        .partner-card {
+            background: #ffffff;
+            border: 1px solid #e6dfd1;
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .partner-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(6, 29, 53, 0.06);
+        }
+        .partner-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 2px solid var(--gold);
+            flex-shrink: 0;
+        }
+        .partner-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin: 0 0 3px 0;
+        }
+        .partner-role {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .partner-bio {
+            font-size: 0.84rem;
+            color: var(--muted);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* Quick Anchor Filter Bar (Interactive jQuery enhancement) */
+        .pa-filter-bar {
+            background: #fff;
+            border-bottom: 1px solid #e6dfd1;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            padding: 12px 0;
+        }
+        .pa-filter-btn {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--navy);
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 30px;
+            padding: 6px 14px;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .pa-filter-btn:hover, .pa-filter-btn.active {
+            background: var(--navy);
+            color: var(--gold2);
+            border-color: var(--navy);
+        }
+
+        @media (max-width: 767px) {
+            .practice-detail-row { padding: 50px 0; }
+            .partner-card { flex-direction: column; align-items: flex-start; }
+        }
+    

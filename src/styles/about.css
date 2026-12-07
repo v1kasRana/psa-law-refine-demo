@@ -1,0 +1,457 @@
+
+  .approachHover:hover{
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, .08);
+    border-color: var(--psa-gold);
+  }
+  
+  .about-hero {
+    position: relative;
+    min-height: 550px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,1) 0%,
+            rgba(255,255,255,0.98) 30%,
+            rgba(255,255,255,0.85) 45%,
+            rgba(255,255,255,0.15) 72%,
+            rgba(255,255,255,0) 100%
+        ),
+        url("/assets/aboutUs.webp") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+  
+  
+  .psa-approach {
+    padding: 85px 0;
+}
+
+.psa-about .gold-line {
+    width: 65px;
+    height: 3px;
+    background: var(--psa-gold);
+    margin: 18px 0;
+    border-radius: 5px;
+}
+
+.psa-about .psa-reveal.psa-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.psa-about .psa-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+.psa-who-card {
+    border-left: 3px solid var(--psa-gold);
+    padding: 10px 0 10px 25px;
+    margin-bottom: 30px;
+}
+
+.psa-team {
+    padding: 90px 0;
+    background: var(--psa-navy);
+    color: white;
+}
+
+.psa-about .psa-reveal.psa-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.psa-about .psa-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+
+
+.psa-team {
+    padding: 90px 0;
+    background: var(--psa-navy);
+    color: white;
+}
+
+.psa-about .psa-reveal.psa-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.psa-about .psa-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+.psa-team-card {
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid rgba(255, 255, 255, .1);
+    padding: 30px;
+    border-radius: 12px;
+    height: 100%;
+    transition: .4s;
+}
+
+.psa-team-card .team-number {
+    color: var(--psa-gold-light);
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.psa-team-icon {
+    color: var(--psa-gold-light);
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+.psa-team-card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, .08);
+    border-color: var(--psa-gold);
+}
+
+
+/* SCROLL ANIMATION */
+
+.psa-about .psa-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: all .8s ease;
+}
+
+.psa-about .psa-reveal.psa-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* OUR PEOPLE / TEAM SECTION */
+
+.psa-people-section {
+    padding: 65px 0 80px;
+    background: #fff;
+}
+
+.psa-people-heading {
+    margin-bottom: 40px;
+}
+
+.psa-people-heading .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.psa-people-heading .section-title {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.psa-people-subtitle {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.psa-people-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #d8d8d8;
+    border-radius: 3px;
+    overflow: hidden;
+    transition: all .3s ease;
+}
+
+.psa-people-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.08);
+    border-color: var(--psa-gold);
+}
+
+.psa-people-avatar {
+    height: 128px;
+    min-height: 128px;
+    background: var(--psa-navy);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.psa-people-avatar span {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: rgba(255,255,255,.38);
+    letter-spacing: 2px;
+}
+
+.psa-people-content {
+    padding: 22px 19px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.psa-people-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #17212d;
+    margin-bottom: 6px;
+}
+
+.psa-people-role {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.psa-people-content p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.psa-people-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #e2e2e2;
+}
+
+.psa-people-tags span {
+    display: inline-block;
+    font-size: 10px;
+    color: #777;
+    padding: 4px 9px;
+    border: 1px solid #dedede;
+    border-radius: 30px;
+    background: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+    .psa-people-section {
+        padding: 55px 0;
+    }
+
+    .psa-people-heading {
+        margin-bottom: 30px;
+    }
+
+    .psa-people-heading .section-title {
+        font-size: 28px;
+    }
+
+    .psa-people-avatar {
+        height: 110px;
+        min-height: 110px;
+    }
+
+    .psa-people-content {
+        padding: 20px;
+    }
+}
+
+
+/* RESPONSIVE */
+
+@media(max-width:991px) {
+    .psa-about-hero {
+        padding: 85px 0;
+    }
+
+    .psa-story,
+    .psa-who {
+        padding: 70px 0;
+    }
+
+    .psa-story-image {
+        min-height: 350px;
+    }
+}
+
+@media(max-width:767px) {
+    .psa-about-hero {
+        padding: 70px 0;
+    }
+
+    .psa-about-hero h1 {
+        font-size: 42px;
+    }
+
+    .psa-story-image {
+        min-height: 300px;
+    }
+
+    .psa-approach,
+    .psa-team {
+        padding: 60px 0;
+    }
+
+    .psa-about-cta-box {
+        padding: 30px 22px;
+    }
+}
+
+
+/* PREMIUM FOUNDER PORTRAIT */
+
+.portrait-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 12px;
+    background: linear-gradient(145deg, #d4b56a, #c6a453, #e5d2a0);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+        0 20px 50px rgba(3, 24, 43, .16),
+        0 5px 15px rgba(3, 24, 43, .08);
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.portrait-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 28px 60px rgba(3, 24, 43, .22),
+        0 8px 20px rgba(3, 24, 43, .10);
+}
+
+.portrait-card img {
+    height: 370px !important;
+    max-height: 480px;
+    object-position: center !important;
+    border-radius: 12px Important;
+    transition: transform .6s ease;
+}
+
+.portrait-card:hover img {
+    transform: scale(1.025);
+}
+
+/* GLASS CAPTION */
+
+.portrait-caption {
+    position: relative;
+    margin-top: -1px;
+    padding: 25px 22px 22px !important;
+    background: rgba(3, 24, 43, .92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 0 0 12px 12px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.portrait-caption::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 22px;
+    width: 55px;
+    height: 2px;
+    background: #d4b56a;
+}
+
+.portrait-caption small {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #d4b56a;
+    margin-bottom: 8px;
+}
+
+.portrait-caption h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: #fff;
+    margin: 0 0 7px;
+}
+
+.portrait-caption span {
+    display: block;
+    font-size: 13px;
+    letter-spacing: .3px;
+    color: rgba(255,255,255,.82);
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+    .portrait-card {
+        max-width: 380px;
+        padding: 8px;
+        border-radius: 14px;
+    }
+
+    .portrait-card img {
+        border-radius: 9px;
+        max-height: 420px;
+    }
+
+    .portrait-caption {
+        padding: 22px 18px;
+    }
+
+    .portrait-caption h3 {
+        font-size: 24px;
+    }
+}
+
+
+
+/* TEAM MEMBER PHOTO */
+
+.psa-people-avatar {
+    height: 260px;
+    min-height: 260px;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+}
+
+.psa-people-avatar span {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.psa-people-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    transition: transform .5s ease;
+}
+
+.psa-people-card:hover .psa-people-avatar img {
+    transform: scale(1.04);
+}
+
+
+@media (max-width: 767px) {
+    .psa-people-avatar {
+        height: 240px;
+        min-height: 240px;
+    }
+}
+
+  
