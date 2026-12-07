@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import SpotlightCard from "../components/SpotlightCard.jsx";
+import SiteNavbar from "../components/SiteNavbar.jsx";
 
 const criminalAreas = [
   {
@@ -185,63 +186,7 @@ function PracticeSection({ id, number, title, description, areas, band = false }
 export default function Home() {
   return (
     <>
-      {/* NAVBAR */}
-      <nav className="navbar navbar-expand-lg navbar-dark sticky-top">
-        <div className="container">
-          <Link className="navbar-brand" to="/">
-            <img
-              className="brand-logo"
-              src="/assets/psa-logo.webp"
-              alt="PSA Law Offices"
-            />
-          </Link>
-
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#nav"
-            aria-controls="nav"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
-
-          <div className="collapse navbar-collapse" id="nav">
-            <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-              <li className="nav-item">
-                <Link className="nav-link" to="/">Home</Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/practice-areas">
-                  Practice Areas
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/#firm">The Firm</Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/about-us">About Us</Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link" to="/contact-us">Contact</Link>
-              </li>
-              <li className="nav-item ms-lg-3">
-                <a className="nav-link" href="tel:+918448609970">
-                  <i className="bi bi-telephone-fill text-warning"></i>
-                  {" "}+91 84486 09970
-                </a>
-              </li>
-              <li className="nav-item ms-lg-2">
-                <Link to="/contact-us#contact-form" className="btn gold-btn btn-sm px-3">
-                  Consult Now
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </nav>
+      <SiteNavbar />
 
       {/* HERO */}
       <section className="hero hero-modern">

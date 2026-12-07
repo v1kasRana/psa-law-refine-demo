@@ -1,100 +1,12 @@
 import { Link } from "react-router-dom";
 import ContactForm from "../components/ContactForm.jsx";
 import SpotlightCard from "../components/SpotlightCard.jsx";
+import SiteNavbar from "../components/SiteNavbar.jsx";
 
 export default function ContactPage() {
   return (
     <>
-    {"\n"}
-    <nav className="navbar navbar-expand-lg navbar-dark sticky-top">
-      {"\n"}
-      <div className="container">
-        {"\n"}
-        <Link className="navbar-brand" to="/">
-          <img alt="PSA Law Offices" className="brand-logo" src="/assets/psa-logo.webp" width="1619" height="971" decoding="async" loading="eager" />
-        </Link>
-        {"\n"}
-        <button className="navbar-toggler" data-bs-target="#nav" data-bs-toggle="collapse" type="button">
-          <span className="navbar-toggler-icon"></span>
-        </button>
-        {"\n"}
-        <div className="collapse navbar-collapse" id="nav">
-          {"\n"}
-          <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-            {"\n"}
-            <li className="nav-item">
-              <Link className="nav-link" to="/">
-                {"Home"}
-              </Link>
-            </li>
-            {"\n"}
-            <li className="nav-item dropdown">
-              <Link className="nav-link dropdown-toggle" data-bs-toggle="dropdown" to="/practice-areas">
-                {"Practice Areas"}
-              </Link>
-              {"\n"}
-              <ul className="dropdown-menu">
-                {"\n"}
-                <li>
-                  <Link className="dropdown-item" to="/practice-areas">
-                    {"Writs & Constitutional Remedies"}
-                  </Link>
-                </li>
-                {"\n"}
-                <li>
-                  <Link className="dropdown-item" to="/#criminal">
-                    {"Criminal Defence"}
-                  </Link>
-                </li>
-                {"\n"}
-                <li>
-                  <Link className="dropdown-item" to="/#civil">
-                    {"Civil Litigation"}
-                  </Link>
-                </li>
-                {"\n"}
-              </ul>
-              {"\n"}
-            </li>
-            {"\n"}
-            <li className="nav-item">
-              <Link className="nav-link" to="/#firm">
-                {"The Firm"}
-              </Link>
-            </li>
-            {"\n"}
-            <li className="nav-item">
-              <Link className="nav-link" to="/about-us">
-                {"About Us"}
-              </Link>
-            </li>
-            {"\n"}
-            <li className="nav-item">
-              <Link className="nav-link" to="/contact-us">
-                {"Contact"}
-              </Link>
-            </li>
-            {"\n"}
-            <li className="nav-item ms-lg-3">
-              <a className="nav-link" href="tel:+918448609970">
-                <i className="bi bi-telephone-fill text-warning"></i>
-                {" +91 84486 09970"}
-              </a>
-            </li>
-            {"\n"}
-            <li className="nav-item ms-lg-2">
-              <Link className="btn gold-btn btn-sm px-3" to="/contact-us#contact-form">
-                {"Consult Now"}
-              </Link>
-            </li>
-            {"\n"}
-          </ul>
-          {"\n"}
-        </div>
-        {"\n"}
-      </div>
-      {"\n"}
-    </nav>
+    <SiteNavbar />
     {"\n CONTACT PAGE CONTENT - NO HEADER / NO FOOTER \n"}
     <section className="psa-contact-page">
       {"\n"}
