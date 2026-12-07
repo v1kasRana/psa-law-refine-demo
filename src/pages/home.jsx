@@ -171,7 +171,7 @@ function PracticeSection({ id, number, title, description, areas, band = false }
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <a className="learn" href="#contact">
+                <a className="learn" href={`/practice-areas#${id}`}>
                   LEARN MORE →
                 </a>
               </div>
@@ -282,11 +282,11 @@ export default function Home() {
                 PSA Law Office was founded on a simple conviction: every
                 client deserves the highest standard of legal representation,
                 regardless of the complexity of their case. Our attorneys
-                bring decades of combined experience across corporate,
-                civil, and personal legal matters.
+                bring focused legal knowledge across corporate, civil, and
+                personal legal matters.
               </p>
 
-              <a className="btn outline-gold mt-3" href="#contact">
+              <a className="btn outline-gold mt-3" href="/about-us">
                 ABOUT THE FIRM →
               </a>
             </div>

@@ -22,16 +22,19 @@ export default function SiteFooter() {
                 and trial courts since 2023.
               </p>
               <div className="social">
-                <a href="#" aria-label="LinkedIn">
-                    <i className="bi bi-linkedin"></i>
+                <a href="mailto:prabhjotsingh@psalawoffice.com" aria-label="Email PSA Law Offices">
+                    <i className="bi bi-envelope"></i>
                 </a>
-
-                <a href="#" aria-label="X">
-                    <i className="bi bi-twitter-x"></i>
+                <a href="tel:+918448609970" aria-label="Call PSA Law Offices">
+                    <i className="bi bi-telephone"></i>
                 </a>
-
-                <a href="#" aria-label="YouTube">
-                    <i className="bi bi-youtube"></i>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=Greater+Noida+Office+Noida+Uttar+Pradesh+201310"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="View office location"
+                >
+                    <i className="bi bi-geo-alt"></i>
                 </a>
               </div>
             </div>

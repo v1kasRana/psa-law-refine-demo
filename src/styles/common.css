@@ -35,8 +35,46 @@ h1, h2, h3, h4, .serif {
 ========================================= */
 
 .navbar {
-    background: var(--navy);
+    background: rgba(6, 29, 53, 0.82);
+    border-bottom: 1px solid rgba(229, 189, 97, 0.22);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
     box-shadow: 0 4px 20px #061d3520;
+}
+
+.navbar-nav .nav-link {
+    position: relative;
+}
+
+.navbar-nav .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.22rem;
+    height: 1px;
+    background: var(--gold2);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.22s ease;
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.navbar-nav .nav-link.active {
+    color: var(--gold2) !important;
+}
+
+.navbar-collapse.show {
+    margin-top: 8px;
+    padding: 10px 12px 16px;
+    border: 1px solid rgba(229, 189, 97, 0.16);
+    border-radius: 12px;
+    background: rgba(6, 29, 53, 0.94);
+    box-shadow: 0 18px 36px rgba(6, 29, 53, 0.22);
 }
 
 .brand-logo {
@@ -143,7 +181,7 @@ h1, h2, h3, h4, .serif {
             rgba(255,255,255,.15) 72%,
             rgba(255,255,255,0) 100%
         ),
-        url("assets/legal-hero.webp");
+        url("/assets/legal-hero.webp");
 
     background-size: cover;
     background-position: center center;
@@ -357,6 +395,43 @@ h1, h2, h3, h4, .serif {
     transition: .25s;
 }
 
+.practice-card,
+.dist-card,
+.office,
+.portrait-card,
+.contact-form-card,
+.contact-info-panel,
+.case-highlight-box,
+.partner-card,
+.testimonial-card,
+.pa-filter-bar {
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+        0 14px 38px rgba(6, 29, 53, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px) saturate(125%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+
+.firm .portrait-card,
+.psa-team-card,
+.testimonial-card,
+.contact-info-panel {
+    background: rgba(6, 29, 53, 0.82);
+    border-color: rgba(229, 189, 97, 0.24);
+}
+
+.hero-modern > .container > .row > [class*="col-"]:first-child {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    border-radius: 18px;
+    padding: clamp(24px, 4vw, 42px);
+    box-shadow: 0 18px 45px rgba(6, 29, 53, 0.12);
+    backdrop-filter: blur(14px) saturate(125%);
+    -webkit-backdrop-filter: blur(14px) saturate(125%);
+}
+
 .practice-card:hover {
     transform: translateY(-3px);
     border-color: var(--gold);
@@ -531,6 +606,25 @@ h1, h2, h3, h4, .serif {
     padding: 55px 0 20px;
 }
 
+.footer {
+    position: relative;
+    overflow: hidden;
+}
+
+.footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(229, 189, 97, 0.08), transparent 28%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.02), transparent 55%);
+}
+
+.footer > .container {
+    position: relative;
+}
+
 .footer h5 {
     color: var(--gold2);
     font-family: 'DM Sans', sans-serif;
@@ -628,7 +722,7 @@ h1, h2, h3, h4, .serif {
                 rgba(255,255,255,.97),
                 rgba(255,255,255,.88)
             ),
-            url("assets/legal-hero.webp");
+            url("/assets/legal-hero.webp");
 
         background-size: cover;
         background-position: 65% center;
