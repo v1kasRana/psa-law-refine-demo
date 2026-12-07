@@ -4,7 +4,7 @@
     position: fixed;
     inset: 0;
     z-index: 99999;
-    background: rgba(5, 20, 40, 0.92);
+    background: rgba(4, 41, 31, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -37,7 +37,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: #17365b;
+    color: var(--navy);
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -47,13 +47,13 @@
 .disclaimer-heading span {
     width: 28px;
     height: 1px;
-    background: #b08a45;
+    background: var(--gold);
 }
 
 /* Title */
 .disclaimer-box h2 {
     font-family: 'Playfair Display', serif;
-    color: #172d49;
+    color: var(--navy);
     font-size: 25px;
     margin-bottom: 16px;
 }
@@ -84,7 +84,7 @@
     height: 16px;
     margin-top: 5px;
     flex-shrink: 0;
-    accent-color: #b08a45;
+    accent-color: var(--gold);
     cursor: pointer;
 }
 
@@ -97,7 +97,7 @@
 
 /* Enter Button */
 #enterWebsite {
-    background: #17365b;
+    background: var(--navy);
     color: #fff;
     border: none;
     padding: 13px 23px;
@@ -112,12 +112,12 @@
 }
 
 #enterWebsite:disabled {
-    background: #a9c4d8;
+    background: #dbe8e2;
     cursor: not-allowed;
 }
 
 #enterWebsite:not(:disabled):hover {
-    background: #b08a45;
+    background: var(--gold);
     transform: translateY(-2px);
 }
 

@@ -56,8 +56,8 @@ test("all page images have alt text and existing local assets", async () => {
     for (const image of images) {
       assert.match(image, /\balt\s*=\s*["'][^"']*["']/i, `${file}: image needs alt text`);
       const src = image.match(/\bsrc\s*=\s*["']([^"']+)["']/i)?.[1];
-      assert.ok(src, `${file}: image needs src`);
-      if (src.startsWith("assets/") || src.startsWith("/assets/")) {
+      assert.ok(src || /\bsrc\s*=\s*\{/.test(image), `${file}: image needs src`);
+      if (src && (src.startsWith("assets/") || src.startsWith("/assets/"))) {
         const relative = src.replace(/^\/?/, "public/");
         assert.ok(await exists(relative), `${file}: missing asset ${src}`);
       }

@@ -15,6 +15,30 @@ export default function GlobalMotion({ children }) {
 
     const mm = gsap.matchMedia(root);
     const desktopCleanups = [];
+    const pointerQuery = window.matchMedia(
+      "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+    );
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+
+    const onPointerMove = (event) => {
+      if (event.pointerType === "touch") return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (pointerFrame) return;
+
+      pointerFrame = window.requestAnimationFrame(() => {
+        pointerFrame = 0;
+        root.style.setProperty("--cursor-x", `${pointerX}px`);
+        root.style.setProperty("--cursor-y", `${pointerY}px`);
+        root.classList.add("has-cursor-position");
+      });
+    };
+
+    if (pointerQuery.matches) {
+      root.addEventListener("pointermove", onPointerMove, { passive: true });
+    }
 
     // Lightweight entrance and reveal animations are available on all devices.
     const hero = root.querySelector(".hero");
@@ -90,11 +114,18 @@ export default function GlobalMotion({ children }) {
     toggler?.addEventListener("click", onToggle);
 
     return () => {
+      root.removeEventListener("pointermove", onPointerMove);
+      if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
       toggler?.removeEventListener("click", onToggle);
       desktopCleanups.forEach((cleanup) => cleanup());
       mm.revert();
     };
   }, { scope, dependencies: [], revertOnUpdate: true });
 
-  return <div ref={scope} className="site-motion-scope">{children}</div>;
+  return (
+    <div ref={scope} className="site-motion-scope">
+      <div className="cursor-gradient" aria-hidden="true" />
+      {children}
+    </div>
+  );
 }

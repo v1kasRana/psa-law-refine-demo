@@ -56,14 +56,14 @@ button, .btn, .nav-link { min-height: 0px; }
 .form-privacy, .partner-bio, .practice-card p { color: var(--muted); }
 .contact-info-panel .contact-label,
 .contact-info-panel .contact-icon,
-.contact-info-panel .contact-info-item h5 { color: #f0d58e; }
+.contact-info-panel .contact-info-item h5 { color: #ff9a4a; }
 .footer, .firm, .stats, .contact-info-panel { color: #f3f6f9; }
 .footer p, .firm p, .contact-info-panel p { color: #dce4ec; }
 .footer a { color: #e6edf4; }
 .footer a:hover, .footer h5, .footer .social a { color: var(--gold2);; }
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
-  outline: 3px solid #9b741f;
+  outline: 3px solid var(--gold);
   outline-offset: 3px;
 }
 @media (max-width: 575.98px) {
@@ -80,7 +80,7 @@ select:focus-visible, textarea:focus-visible {
 .psa-contact-page { --psa-gold: var(--gold); }
 .psa-people-label, .psa-people-subtitle, .psa-people-content p,
 .psa-people-tags span { color: #686868; }
-.firm .eyebrow, .footer .eyebrow { color: #f0d58e; }
+.firm .eyebrow, .footer .eyebrow { color: #ff9a4a; }
 
 .gold-btn, .psa-gold-btn {
  background: linear-gradient(135deg, var(--gold2), var(--gold));
@@ -89,6 +89,6 @@ select:focus-visible, textarea:focus-visible {
     border: 0 !important;
 }
 .gold-btn:hover, .psa-gold-btn:hover {
-  background: #f0d58e !important;
-  color: #061d35 !important;
+  background: #ff9a4a !important;
+  color: var(--navy) !important;
 }

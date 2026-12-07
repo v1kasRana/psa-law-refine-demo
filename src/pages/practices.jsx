@@ -94,27 +94,14 @@ export default function PracticesPage() {
                 </ul>
                 <div className="case-highlight-box">
                   <span className="case-highlight-label">
-                    {"CASE HIGHLIGHT"}
+                    {"PRACTICE FOCUS"}
                   </span>
                   <p>
-                    {
-                      "Successfully structured a cross-border acquisition for a technology firm, navigating multi-jurisdictional regulatory approvals within a compressed timeline."
-                    }
+                    {"Business formation, governance, transactions, contracts, and regulatory advice tailored to the client's objectives."}
                   </p>
                 </div>
               </div>
               <div className="col-lg-6">
-                <SpotlightCard className="testimonial-card rb-spotlight-card">
-                  <i className="bi bi-quote quote-icon"></i>
-                  <p className="testimonial-text">
-                    {
-                      '"PSA Law Office gave us the confidence to close our biggest deal yet. Their corporate team was meticulous and always available."'
-                    }
-                  </p>
-                  <div className="testimonial-author">
-                    {"— Managing Director, Tech Startup"}
-                  </div>
-                </SpotlightCard>
                 <SpotlightCard className="partner-card rb-spotlight-card">
                   <img
                     alt="Adv. Prabhjot Singh"
@@ -128,12 +115,10 @@ export default function PracticesPage() {
                   <div className="partner-info">
                     <h4>{"Adv. Prabhjot Singh"}</h4>
                     <span className="partner-role">
-                      {"Senior Partner, Corporate Practice"}
+                      {"Corporate Practice"}
                     </span>
                     <p className="partner-bio">
-                      {
-                        "Over 18 years advising startups, SMEs, and listed companies on corporate transactions and governance."
-                      }
+                      {"Advises on corporate structuring, governance, transactions, and commercial agreements."}
                     </p>
                   </div>
                 </SpotlightCard>
@@ -166,27 +151,14 @@ export default function PracticesPage() {
                 </ul>
                 <div className="case-highlight-box">
                   <span className="case-highlight-label">
-                    {"CASE HIGHLIGHT"}
+                    {"PRACTICE FOCUS"}
                   </span>
                   <p>
-                    {
-                      "Secured a significant injunction for a client protecting proprietary business assets from misappropriation, with judgment delivered within 30 days of filing."
-                    }
+                    {"Commercial disputes, property litigation, urgent relief, debt recovery, and appellate advocacy."}
                   </p>
                 </div>
               </div>
               <div className="col-lg-6">
-                <SpotlightCard className="testimonial-card rb-spotlight-card">
-                  <i className="bi bi-quote quote-icon"></i>
-                  <p className="testimonial-text">
-                    {
-                      '"They fought for us when no one else would. The result exceeded our expectations — professional, thorough, and relentless."'
-                    }
-                  </p>
-                  <div className="testimonial-author">
-                    {"— Business Owner, Delhi"}
-                  </div>
-                </SpotlightCard>
                 <SpotlightCard className="partner-card rb-spotlight-card">
                   <img
                     alt="Adv. Sahajpal Singh"
@@ -203,9 +175,7 @@ export default function PracticesPage() {
                       {"Partner, Litigation"}
                     </span>
                     <p className="partner-bio">
-                      {
-                        "A seasoned litigator with a track record of complex commercial disputes before High Courts and tribunals."
-                      }
+                      {"Supports clients with civil litigation, commercial disputes, and appellate matters."}
                     </p>
                   </div>
                 </SpotlightCard>
@@ -238,27 +208,14 @@ export default function PracticesPage() {
                 </ul>
                 <div className="case-highlight-box">
                   <span className="case-highlight-label">
-                    {"CASE HIGHLIGHT"}
+                    {"PRACTICE FOCUS"}
                   </span>
                   <p>
-                    {
-                      "Negotiated a comprehensive custody and maintenance settlement for a client, avoiding prolonged litigation and protecting the best interests of the children involved."
-                    }
+                    {"Divorce, judicial separation, custody, maintenance, domestic violence protection, and succession enquiries."}
                   </p>
                 </div>
               </div>
               <div className="col-lg-6">
-                <SpotlightCard className="testimonial-card rb-spotlight-card">
-                  <i className="bi bi-quote quote-icon"></i>
-                  <p className="testimonial-text">
-                    {
-                      '"During the most difficult time of my life, PSA Law Office was a steady, reassuring presence. I felt heard and supported throughout."'
-                    }
-                  </p>
-                  <div className="testimonial-author">
-                    {"— Client, Family Law Matter"}
-                  </div>
-                </SpotlightCard>
                 <SpotlightCard className="partner-card rb-spotlight-card">
                   <img
                     alt="Adv. Prabhjot Singh"
@@ -273,9 +230,7 @@ export default function PracticesPage() {
                     <h4>{"Adv. Prabhjot Singh"}</h4>
                     <span className="partner-role">{"Family Law"}</span>
                     <p className="partner-bio">
-                      {
-                        "Specialises in sensitive family matters, with a focus on achieving amicable resolutions wherever possible."
-                      }
+                      {"Assists clients with matrimonial, custody, maintenance, and succession matters."}
                     </p>
                   </div>
                 </SpotlightCard>
@@ -308,27 +263,14 @@ export default function PracticesPage() {
                 </ul>
                 <div className="case-highlight-box">
                   <span className="case-highlight-label">
-                    {"CASE HIGHLIGHT"}
+                    {"PRACTICE FOCUS"}
                   </span>
                   <p>
-                    {
-                      "Recovered full investment for a group of homebuyers from a defaulting builder through RERA proceedings, including interest and compensation."
-                    }
+                    {"Purchase and sale agreements, title due diligence, lease documentation, builder disputes, and RERA advisory."}
                   </p>
                 </div>
               </div>
               <div className="col-lg-6">
-                <SpotlightCard className="testimonial-card rb-spotlight-card">
-                  <i className="bi bi-quote quote-icon"></i>
-                  <p className="testimonial-text">
-                    {
-                      '"PSA Law Office handled our commercial lease negotiations with expertise and speed. We saved significantly on terms we wouldn\'t have known to push for."'
-                    }
-                  </p>
-                  <div className="testimonial-author">
-                    {"— Director, Retail Chain"}
-                  </div>
-                </SpotlightCard>
                 <SpotlightCard className="partner-card rb-spotlight-card">
                   <img
                     alt="Adv. Harshdeep Singh"
@@ -345,9 +287,7 @@ export default function PracticesPage() {
                       {"Partner, Real Estate"}
                     </span>
                     <p className="partner-bio">
-                      {
-                        "Extensive experience in residential and commercial real estate transactions, with deep knowledge of RERA regulations."
-                      }
+                      {"Supports residential and commercial property transactions and RERA enquiries."}
                     </p>
                   </div>
                 </SpotlightCard>
@@ -380,27 +320,14 @@ export default function PracticesPage() {
                 </ul>
                 <div className="case-highlight-box">
                   <span className="case-highlight-label">
-                    {"CASE HIGHLIGHT"}
+                    {"PRACTICE FOCUS"}
                   </span>
                   <p>
-                    {
-                      "Secured acquittal for a client facing serious economic offence charges after a comprehensive trial strategy that dismantled the prosecution's case on evidentiary grounds."
-                    }
+                    {"Bail applications, trial representation, appeals and revisions, economic offences, and cybercrime defence."}
                   </p>
                 </div>
               </div>
               <div className="col-lg-6">
-                <SpotlightCard className="testimonial-card rb-spotlight-card">
-                  <i className="bi bi-quote quote-icon"></i>
-                  <p className="testimonial-text">
-                    {
-                      '"Adv. Prabhjot Singh\'s command of the courtroom is unmatched. He secured my bail within hours and ultimately my acquittal. I owe him everything."'
-                    }
-                  </p>
-                  <div className="testimonial-author">
-                    {"— Client, Criminal Matter"}
-                  </div>
-                </SpotlightCard>
                 <SpotlightCard className="partner-card rb-spotlight-card">
                   <img
                     alt="Adv. Prabhjot Singh"
@@ -417,9 +344,7 @@ export default function PracticesPage() {
                       {"Founding Partner, Criminal Defense"}
                     </span>
                     <p className="partner-bio">
-                      {
-                        "A formidable criminal defense advocate with over two decades of trial experience across Sessions Courts and High Courts."
-                      }
+                      {"Assists clients with criminal defence, bail, trial proceedings, appeals, and revisions."}
                     </p>
                   </div>
                 </SpotlightCard>
@@ -455,27 +380,14 @@ export default function PracticesPage() {
                 </ul>
                 <div className="case-highlight-box">
                   <span className="case-highlight-label">
-                    {"CASE HIGHLIGHT"}
+                    {"PRACTICE FOCUS"}
                   </span>
                   <p>
-                    {
-                      "Successfully obtained an ex-parte injunction against a competitor using a client's registered trademark, halting infringing activity within 48 hours of filing."
-                    }
+                    {"Trademark and copyright protection, licensing, patent enquiries, infringement matters, and trade secret advisory."}
                   </p>
                 </div>
               </div>
               <div className="col-lg-6">
-                <SpotlightCard className="testimonial-card rb-spotlight-card">
-                  <i className="bi bi-quote quote-icon"></i>
-                  <p className="testimonial-text">
-                    {
-                      '"PSA Law Office protected our brand when a competitor tried to copy us. Fast, effective, and completely professional."'
-                    }
-                  </p>
-                  <div className="testimonial-author">
-                    {"— Founder, Consumer Brand"}
-                  </div>
-                </SpotlightCard>
                 <SpotlightCard className="partner-card rb-spotlight-card">
                   <img
                     alt="Adv. Sahajpal Singh"
@@ -492,9 +404,7 @@ export default function PracticesPage() {
                       {"Intellectual Property"}
                     </span>
                     <p className="partner-bio">
-                      {
-                        "Specialises in trademark and copyright matters for startups, creative professionals, and technology companies."
-                      }
+                      {"Supports trademark, copyright, and intellectual property enquiries."}
                     </p>
                   </div>
                 </SpotlightCard>

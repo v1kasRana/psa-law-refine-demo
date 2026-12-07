@@ -66,7 +66,7 @@ const teamMembers = [
     role: "FOUNDING PARTNER",
     image: "/assets/advocate-portrait.webp",
     description:
-      "Adv. Prabhjot Singh founded PSA Law Office with a vision to simplify legal access for individuals and businesses alike. He leads the firm's corporate and criminal defence practice and brings a solution-first philosophy to every matter.",
+      "Adv. Prabhjot Singh founded PSA Law Offices and supports clients across the firm's corporate, criminal defence, and civil practice areas.",
     areas: ["Corporate Law", "Criminal Defense", "Civil Litigation"]
   },
   {
@@ -74,7 +74,7 @@ const teamMembers = [
     role: "SENIOR ASSOCIATE",
     image: "/assets/advocate-portrait.webp",
     description:
-      "Adv. Sahajpal Singh handles complex civil litigation and real estate matters, with a track record in high-value property disputes and transactional advisory.",
+      "Adv. Sahajpal Singh supports clients in civil litigation and real estate matters.",
     areas: ["Civil Litigation", "Real Estate"]
   },
   {
@@ -82,7 +82,7 @@ const teamMembers = [
     role: "ASSOCIATE — FAMILY LAW",
     image: "/assets/pic2.webp",
     description:
-      "Specialising in family law matters, Adv. Prabhjot Singh provides sensitive, practical counsel to clients navigating matrimonial disputes, custody proceedings, and succession planning.",
+      "Adv. Prabhjot Singh assists clients with family law matters, including matrimonial, custody, and succession enquiries.",
     areas: ["Family Law"]
   },
   {
@@ -90,7 +90,7 @@ const teamMembers = [
     role: "ASSOCIATE — INTELLECTUAL PROPERTY",
     image: "/assets/advocate-portrait.webp",
     description:
-      "Adv. Harsdeep Singh advises clients on IP strategy, trademark and copyright matters, and infringement disputes, combining legal precision with a commercial understanding of creative and technology industries.",
+      "Adv. Harsdeep Singh supports clients with trademark, copyright, and intellectual property enquiries.",
     areas: ["Intellectual Property"]
   }
 ];
