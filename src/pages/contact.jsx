@@ -159,7 +159,7 @@ export default function ContactPage() {
                   <div className="row g-3">
                     <div className="col-md-6">
                       <label className="form-label" htmlFor="contact-name">
-                        Full Name *
+                        Full Name <span className="required-asterisk">*</span>
                       </label>
                       <input
                         autoComplete="name"
@@ -173,31 +173,125 @@ export default function ContactPage() {
                     </div>
                     <div className="col-md-6">
                       <label className="form-label" htmlFor="contact-email">
-                        Email Address *
+                        Email Address <span className="required-asterisk">*</span>
                       </label>
                       <input
                         autoComplete="email"
                         className="form-control"
                         id="contact-email"
                         name="email"
+                        aria-describedby="contact-email-help"
+                        onInput={(event) => {
+                          const email = event.currentTarget.value.trim();
+                          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                          const message =
+                            email && !emailPattern.test(email)
+                              ? "Enter a valid email address with @ and a domain ending, for example name@example.com."
+                              : "";
+                          event.currentTarget.setCustomValidity(message);
+                          event.currentTarget.classList.toggle("is-invalid", Boolean(message));
+                          event.currentTarget.setAttribute(
+                            "aria-invalid",
+                            message ? "true" : "false"
+                          );
+                        }}
+                        onInvalid={(event) => {
+                          event.currentTarget.setCustomValidity(
+                            "Enter a valid email address with @ and a domain ending, for example name@example.com."
+                          );
+                          event.currentTarget.classList.add("is-invalid");
+                          event.currentTarget.setAttribute("aria-invalid", "true");
+                        }}
+                        onBlur={(event) => {
+                          const email = event.currentTarget.value.trim();
+                          const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                          const invalid = Boolean(email) && !emailPattern.test(email);
+                          event.currentTarget.classList.toggle("is-invalid", invalid);
+                          event.currentTarget.setAttribute(
+                            "aria-invalid",
+                            invalid ? "true" : "false"
+                          );
+                        }}
                         placeholder="Enter your email"
+                        pattern={String.raw`[^\s@]+@[^\s@]+\.[^\s@]+`}
                         required
                         type="email"
                       />
+                      <div className="form-text" id="contact-email-help">
+                        Must include @ and a domain, for example name@example.com.
+                      </div>
                     </div>
                     <div className="col-md-6">
                       <label className="form-label" htmlFor="contact-phone">
-                        Phone Number *
+                        Phone Number <span className="required-asterisk">*</span>
                       </label>
                       <input
                         autoComplete="tel"
                         className="form-control"
                         id="contact-phone"
+                        inputMode="numeric"
                         name="phone"
-                        placeholder="+91"
+                        aria-describedby="contact-phone-help"
+                        defaultValue="+91 "
+                        maxLength="14"
+                        onInput={(event) => {
+                          const rawValue = event.currentTarget.value;
+                          const digits = rawValue.replace(/\D/g, "");
+                          const localDigits =
+                            rawValue.startsWith("+91") || digits.startsWith("91")
+                              ? digits.startsWith("91")
+                                ? digits.slice(2, 12)
+                                : digits.slice(0, 10)
+                              : digits.slice(0, 10);
+                          event.currentTarget.value =
+                            "+91 " + localDigits.slice(0, 10);
+                          const phone = localDigits;
+                          if (phone && !/^[6-9]/.test(phone)) {
+                            event.currentTarget.setCustomValidity(
+                              "Phone number must start with 6, 7, 8, or 9."
+                            );
+                            event.currentTarget.classList.add("is-invalid");
+                            event.currentTarget.setAttribute("aria-invalid", "true");
+                          } else if (phone && phone.length !== 10) {
+                            event.currentTarget.setCustomValidity(
+                              "Enter exactly 10 digits starting with 6, 7, 8, or 9."
+                            );
+                            event.currentTarget.classList.add("is-invalid");
+                            event.currentTarget.setAttribute("aria-invalid", "true");
+                          } else {
+                            event.currentTarget.setCustomValidity("");
+                            event.currentTarget.classList.remove("is-invalid");
+                            event.currentTarget.setAttribute("aria-invalid", "false");
+                          }
+                        }}
+                        onInvalid={(event) => {
+                          event.currentTarget.setCustomValidity(
+                            "Enter exactly 10 digits starting with 6, 7, 8, or 9."
+                          );
+                          event.currentTarget.classList.add("is-invalid");
+                          event.currentTarget.setAttribute("aria-invalid", "true");
+                        }}
+                        onBlur={(event) => {
+                          const phone = event.currentTarget.value
+                            .replace(/\D/g, "")
+                            .replace(/^91/, "");
+                          const invalid =
+                            Boolean(phone) &&
+                            (!/^[6-9]/.test(phone) || phone.length !== 10);
+                          event.currentTarget.classList.toggle("is-invalid", invalid);
+                          event.currentTarget.setAttribute(
+                            "aria-invalid",
+                            invalid ? "true" : "false"
+                          );
+                        }}
+                        pattern={String.raw`\+91 [6-9][0-9]{9}`}
+                        placeholder="+91 8448609970"
                         required
                         type="tel"
                       />
+                      <div className="form-text" id="contact-phone-help">
+                        Enter exactly 10 digits starting with 6, 7, 8, or 9.
+                      </div>
                     </div>
                     <div className="col-md-6">
                       <label className="form-label" htmlFor="contact-area">
@@ -240,7 +334,7 @@ export default function ContactPage() {
                     </div>
                     <div className="col-12">
                       <label className="form-label" htmlFor="contact-message">
-                        Describe Your Matter *
+                        Describe Your Matter <span className="required-asterisk">*</span>
                       </label>
                       <textarea
                         className="form-control"

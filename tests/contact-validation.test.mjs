@@ -5,7 +5,7 @@ import { validateContactPayload } from "../server/contactValidation.js";
 const validPayload = {
   fullName: "  Alex Example  ",
   email: " alex@example.com ",
-  phone: "+1 (555) 123-4567",
+  phone: "+91 84486 09970",
   practiceArea: "Civil Litigation",
   message: "I would like to discuss a civil matter."
 };
@@ -17,7 +17,7 @@ test("valid contact submissions are trimmed before email delivery", () => {
     data: {
       fullName: "Alex Example",
       email: "alex@example.com",
-      phone: "+1 (555) 123-4567",
+      phone: "+91 84486 09970",
       practiceArea: "Civil Litigation",
       message: "I would like to discuss a civil matter."
     }
@@ -30,6 +30,26 @@ test("invalid required fields and email addresses are rejected", () => {
     validateContactPayload({ ...validPayload, email: "not-an-email" }).error,
     /valid email/i
   );
+});
+
+test("phone numbers must be 10 digits starting with 6 through 9", () => {
+  for (const phone of [
+    "5999999999",
+    "123456789",
+    "98765432100",
+    "98765abc12",
+    "987654321a",
+    "mobile9876543210"
+  ]) {
+    assert.match(
+      validateContactPayload({ ...validPayload, phone }).error,
+      /10-digit|valid phone|numbers only/i
+    );
+  }
+
+  for (const phone of ["9876543210", "7987654321", "+91 84486 09970", "91-6999999999"]) {
+    assert.equal(validateContactPayload({ ...validPayload, phone }).error, undefined);
+  }
 });
 
 test("oversized messages and honeypot submissions are rejected", () => {

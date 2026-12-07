@@ -33,7 +33,10 @@ export default function SiteNavbar() {
             <li className="nav-item">
               <NavLink className="nav-link" to="/">Home</NavLink>
             </li>
-            <li className="nav-item dropdown">
+              <li className="nav-item">
+              <NavLink className="nav-link" to="/practice-areas">Practice Areas</NavLink>
+            </li>
+            {/* <li className="nav-item dropdown">
               <NavLink
                 className={({ isActive }) =>
                   `nav-link dropdown-toggle${isActive ? " active fw-bold" : ""}`
@@ -60,10 +63,7 @@ export default function SiteNavbar() {
                   </Link>
                 </li>
               </ul>
-            </li>
-            <li className="nav-item">
-              <Link className="nav-link" to="/#firm">The Firm</Link>
-            </li>
+            </li> */}
             <li className="nav-item">
               <NavLink className="nav-link" to="/about-us">About Us</NavLink>
             </li>

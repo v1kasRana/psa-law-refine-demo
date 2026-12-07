@@ -1,5 +1,6 @@
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const phonePattern = /^[+()\d.\-\s]+$/;
+const phonePattern = /^[+\d\-\s]+$/;
+const indianMobilePattern = /^[6-9]\d{9}$/;
 const controlCharacters = /[\u0000-\u001f\u007f]/;
 
 export function validateContactPayload(payload) {
@@ -35,10 +36,17 @@ export function validateContactPayload(payload) {
   }
   if (
     data.phone.length > 30 ||
-    data.phone.replace(/\D/g, "").length < 7 ||
     !phonePattern.test(data.phone)
   ) {
-    return { error: "Enter a valid phone number." };
+    return { error: "Phone number must contain numbers only." };
+  }
+  const phoneDigits = data.phone.replace(/\D/g, "");
+  const mobileDigits =
+    phoneDigits.length === 12 && phoneDigits.startsWith("91")
+      ? phoneDigits.slice(2)
+      : phoneDigits;
+  if (!indianMobilePattern.test(mobileDigits)) {
+    return { error: "Enter a 10-digit phone number starting with 6, 7, 8, or 9." };
   }
   if (data.practiceArea.length > 100 || controlCharacters.test(data.practiceArea)) {
     return { error: "Select a valid practice area." };
