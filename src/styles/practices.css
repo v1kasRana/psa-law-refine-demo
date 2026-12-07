@@ -208,6 +208,13 @@
             z-index: 999;
             padding: 12px 0;
         }
+        body[data-page="practice-areas"] .navbar {
+            transition: transform 0.2s ease;
+        }
+        body[data-page="practice-areas"].practice-filter-stuck .navbar {
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
         .pa-filter-btn {
             font-size: 0.8rem;
             font-weight: 600;

@@ -7,7 +7,7 @@
 .legal-content { max-width: 900px; }
 .legal-content h2 { color: #061d35; font: 700 1.25rem/1.35 "DM Sans", sans-serif; margin: 32px 0 10px; }
 .legal-content p { color: #435367; line-height: 1.8; }
-.legal-content a { color: #805b12; text-decoration: underline; text-underline-offset: 3px; }
+.legal-content a { color: #c79a35; text-decoration: underline; text-underline-offset: 3px; }
 .legal-note { border-left: 3px solid #c79a35; background: #fbf8f1; padding: 14px 18px; margin-top: 36px; font-size: .9rem; }
 .not-found-page { min-height: 70vh; display: grid; place-items: center; padding: 80px 0; background: linear-gradient(120deg,#fbf8f1,#fff); }
 .not-found-page h1 { color: #061d35; font: 600 clamp(2.3rem,5vw,4rem)/1.1 "Playfair Display", Georgia, serif; margin: 18px 0; }
@@ -16,7 +16,7 @@
 .cookie-copy { max-width: 640px; }
 .cookie-copy strong { color: #061d35; }
 .cookie-copy p { margin: 5px 0; color: #4f5d6d; font-size: .9rem; }
-.cookie-copy a { color: #805b12; font-size: .85rem; }
+.cookie-copy a { color: #c79a35; font-size: .85rem; }
 .cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .cookie-actions .btn { min-height: 44px; }
 .cookie-reject { border: 1px solid #64748b; color: #25364a; background: #fff; }

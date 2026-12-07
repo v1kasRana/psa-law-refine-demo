@@ -8,6 +8,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import("bootstrap/dist/js/bootstrap.bundle.min.js");
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "./styles/react-fixes.css";
+import "./styles/common.css";
 import "./styles/home.css";
 import "./styles/about.css";
 import "./styles/practices.css";

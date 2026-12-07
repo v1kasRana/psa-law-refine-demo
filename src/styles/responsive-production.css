@@ -3,7 +3,7 @@
   --psa-content-width: 1360px;
   --psa-gutter: clamp(16px, 4vw, 48px);
 }
-html, body, #root { min-height: 100%; }
+html, body, #root { min-height: 100%; font-family: 'DM Sans', sans-serif; color:var(--ink);}
 html { scroll-behavior: auto; }
 body { overflow-x: clip; }
 .site-motion-scope { min-height: 100%; overflow-x: clip; }
@@ -14,7 +14,7 @@ h1 { font-size: clamp(2.15rem, 5vw, 4.75rem); line-height: 1.08; }
 h2 { font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.15; }
 p { overflow-wrap: break-word; }
 a, button, input, select, textarea { touch-action: manipulation; }
-button, .btn, .nav-link { min-height: 44px; }
+button, .btn, .nav-link { min-height: 0px; }
 .navbar-toggler { min-width: 44px; min-height: 44px; }
 .practice-grid, .office-grid { min-width: 0; }
 .practice-card, .dist-card, .office { min-width: 0; }
@@ -50,22 +50,17 @@ button, .btn, .nav-link { min-height: 44px; }
 }
 
 /* Contrast and overflow hardening */
-:root {
-  --gold: #8a6418;
-  --psa-gold: #8a6418;
-  --psa-text: #596675;
-}
-.eyebrow, .contact-label, .office-tag, .learn, .pa-num { color: #805b12; }
+.eyebrow, .contact-label, .office-tag, .learn, .pa-num { color: var(--gold); }
 .form-description, .contact-description, .contact-trust,
 .office-card p, .contact-offices .text-center p,
-.form-privacy, .partner-bio, .practice-card p { color: #596675; }
+.form-privacy, .partner-bio, .practice-card p { color: var(--muted); }
 .contact-info-panel .contact-label,
 .contact-info-panel .contact-icon,
 .contact-info-panel .contact-info-item h5 { color: #f0d58e; }
 .footer, .firm, .stats, .contact-info-panel { color: #f3f6f9; }
 .footer p, .firm p, .contact-info-panel p { color: #dce4ec; }
 .footer a { color: #e6edf4; }
-.footer a:hover, .footer h5, .footer .social a { color: #f0d58e; }
+.footer a:hover, .footer h5, .footer .social a { color: var(--gold2);; }
 a:focus-visible, button:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
   outline: 3px solid #9b741f;
@@ -82,15 +77,16 @@ select:focus-visible, textarea:focus-visible {
 }
 
 /* Additional light-surface contrast corrections */
-.psa-contact-page { --psa-gold: #805b12; }
+.psa-contact-page { --psa-gold: var(--gold); }
 .psa-people-label, .psa-people-subtitle, .psa-people-content p,
 .psa-people-tags span { color: #686868; }
 .firm .eyebrow, .footer .eyebrow { color: #f0d58e; }
 
 .gold-btn, .psa-gold-btn {
-  background: #e5bd61 !important;
-  color: #061d35 !important;
-  border-color: #e5bd61 !important;
+ background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: var(--navy) !important;
+    font-weight: 700 !important;
+    border: 0 !important;
 }
 .gold-btn:hover, .psa-gold-btn:hover {
   background: #f0d58e !important;

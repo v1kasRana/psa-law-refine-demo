@@ -1,7 +1,7 @@
  .approachHover:hover{
     transform: translateY(-8px);
     background: rgba(255, 255, 255, .08);
-    border-color: var(--psa-gold);
+    border-color: var(--gold);
   }
   
   .about-hero {
@@ -33,7 +33,7 @@
 .psa-about .gold-line {
     width: 65px;
     height: 3px;
-    background: var(--psa-gold);
+    background: var(--gold);
     margin: 18px 0;
     border-radius: 5px;
 }
@@ -48,31 +48,16 @@
     transition: all .8s ease;
 }
 .psa-who-card {
-    border-left: 3px solid var(--psa-gold);
+    border-left: 3px solid var(--gold);
     padding: 10px 0 10px 25px;
     margin-bottom: 30px;
 }
 
-.psa-team {
-    padding: 90px 0;
-    background: var(--psa-navy);
-    color: white;
-}
-
-.psa-about .psa-reveal.psa-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-.psa-about .psa-reveal {
-    opacity: 0;
-    transform: translateY(35px);
-    transition: all .8s ease;
-}
 
 
 .psa-team {
     padding: 90px 0;
-    background: var(--psa-navy);
+    background: var(--navy);
     color: white;
 }
 
@@ -95,13 +80,13 @@
 }
 
 .psa-team-card .team-number {
-    color: var(--psa-gold-light);
+    color: var(--gold);
     letter-spacing: 2px;
     font-size: 12px;
 }
 
 .psa-team-icon {
-    color: var(--psa-gold-light);
+    color: var(--gold);
     font-size: 32px;
     margin-bottom: 22px;
 }
@@ -314,7 +299,6 @@
     max-width: 440px;
     margin: 0 auto;
     padding: 12px;
-    background: linear-gradient(145deg, #d4b56a, #c6a453, #e5d2a0);
     border-radius: 18px;
     overflow: hidden;
     box-shadow:
@@ -450,5 +434,19 @@
     .psa-people-avatar {
         height: 240px;
         min-height: 240px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .h2, h2 {
+        font-size: 2.5rem;
+    }
+
+        .h3, h3 {
+        font-size: 1.5rem;
+    }
+
+       .h4, h4 {
+        font-size: 1.5rem;
     }
 }

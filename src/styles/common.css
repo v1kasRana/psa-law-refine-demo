@@ -1,11 +1,133 @@
-:root{--navy:#061d35;--navy2:#0d2b49;--gold:#c79a35;--gold2:#e5bd61;--ink:#10253f;--ivory:#fbf8f1;--muted:#667486;--psa-navy:#061d35;--psa-gold:#c79a35;--psa-gold-light:#e5bd61;--psa-text:#667486}
-        *{scroll-behavior:smooth}body{font-family:'DM Sans',sans-serif;color:var(--ink)}h1,h2,h3,h4,.serif{font-family:'Playfair Display',serif}.navbar{background:var(--navy);box-shadow:0 4px 20px #061d3520}.brand-logo{width:125px;max-height:64px;object-fit:contain}.nav-link{color:#fff!important;font-size:.9rem}.nav-link:hover{color:var(--gold2)!important}.gold-btn{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font-weight:700;border:0}.gold-btn:hover{background:var(--gold2);color:var(--navy)}.outline-gold{border:1px solid var(--gold2);color:white}.outline-gold:hover{background:var(--gold);color:var(--navy)}.hero{background:linear-gradient(115deg,#fbf8f1 0%,#fff 54%,#f5ead1 100%);position:relative;overflow:hidden;padding:75px 0 48px}.hero:after{content:'';position:absolute;right:-8%;top:-15%;width:48%;height:120%;background:linear-gradient(130deg,#e5bd6130,#fff0);transform:skewX(-18deg);pointer-events:none}.hero h1{font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.04}.hero h1 span{color:var(--gold)}.hero-copy{max-width:600px;color:#516174}.portrait-card{position:relative;max-width:420px;margin:auto;background:var(--navy);padding:12px;border:1px solid var(--gold);border-radius:8px;box-shadow:0 20px 40px #09264230}.portrait-card img{width:100%;height:305px;object-fit:cover;object-position:center 20%;border-radius:4px}.portrait-caption{color:white;padding:15px 10px 4px}.portrait-caption small{color:var(--gold2);letter-spacing:1px}.stats{background:var(--navy);color:white}.stat{padding:18px 10px;border-right:1px solid #c79a3555}.stat strong{color:var(--gold2);font-family:'Playfair Display',serif;font-size:1.8rem}.stat span{display:block;font-size:.72rem;letter-spacing:1px}.client-strip{padding:18px 0;background:#fff;border-bottom:1px solid #e9e4da}.client-pill{display:inline-block;border:1px solid #e6dfd1;border-radius:40px;padding:8px 14px;margin:5px;font-size:.76rem;font-weight:600;background:#fff}.section{padding:70px 0}.practice-section{background:#fff}.practice-heading{margin-bottom:25px}.eyebrow{color:var(--gold);font-weight:700;letter-spacing:2px;font-size:.72rem;text-transform:uppercase}.section-title{font-size:clamp(1.9rem,3vw,2.8rem)}.practice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.practice-card{border:1px solid #e8dfcf;background:linear-gradient(140deg,#fff,#fcfaf5);border-radius:12px;padding:20px;display:flex;gap:15px;min-height:150px;transition:.25s}.practice-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 25px #09264212}.practice-icon{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;border-radius:12px;background:#f6edd9;color:var(--gold);font-size:1.5rem}.practice-card h3{font-family:'DM Sans';font-weight:700;font-size:1rem}.practice-card p{font-size:.82rem;color:var(--muted);line-height:1.5}.learn{font-size:.7rem;font-weight:700;text-decoration:none;color:var(--navy);letter-spacing:.5px}.learn:hover{color:var(--gold)}.practice-band{padding:55px 0;background:#f6f7f9}.also-covered{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.also-covered span{border:1px solid #ded8ca;background:white;border-radius:30px;padding:8px 14px;font-size:.75rem;font-weight:600}.firm{background:var(--navy);color:white;padding:65px 0}.firm p{color:#d2dbe4}.firm-stat{border-left:1px solid #c79a3580;padding:15px}.firm-stat i{color:var(--gold2);font-size:1.7rem}.firm-stat small{display:block;color:#dbe3eb}.distinction{background:var(--ivory)}.dist-card{border-top:2px solid var(--gold);padding:18px 12px}.dist-card i{color:var(--gold);font-size:1.7rem}.dist-card h3{font-size:1.05rem;margin-top:12px}.dist-card p{font-size:.83rem;color:var(--muted)}.office-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.office{background:white;border:1px solid #e6e1d7;border-radius:8px;padding:13px;font-size:.8rem}.office i{color:var(--gold);margin-right:5px}.cta{background:linear-gradient(120deg,#061d35,#123756);color:white;padding:55px 0;position:relative}.cta h2{font-size:clamp(1.8rem,3.5vw,3rem)}.cta h2 span{color:var(--gold2)}.footer{background:#04172b;color:#dce4ec;padding:55px 0 20px}.footer h5{color:var(--gold2);font-family:'DM Sans';font-weight:700;font-size:1rem}.footer a{display:block;color:#dce4ec;text-decoration:none;font-size:.85rem;margin-bottom:10px}.footer a:hover{color:var(--gold2)}.footer p{font-size:.85rem;color:#c7d0da}.footer-logo{width:140px;max-height:95px;object-fit:contain}.footer-bottom{border-top:1px solid #ffffff30;margin-top:30px;padding-top:18px;font-size:.75rem}.social a{display:inline-block;margin-right:10px;border:1px solid var(--gold);border-radius:50%;width:35px;height:35px;text-align:center;line-height:33px;color:var(--gold2)}@media(max-width:991px){.practice-grid{grid-template-columns:repeat(2,1fr)}.office-grid{grid-template-columns:repeat(3,1fr)}.hero{padding-top:50px}.portrait-card img{height:360px}}@media(max-width:767px){.hero{text-align:center;padding:45px 0}.hero-copy{margin:auto}.hero-actions{justify-content:center}.portrait-card{max-width:340px;margin-top:35px}.portrait-card img{height:340px}.stat{border:0;border-bottom:1px solid #c79a3555}.section{padding:48px 0}.practice-grid{grid-template-columns:1fr}.practice-card{min-height:unset}.office-grid{grid-template-columns:repeat(2,1fr)}.firm-stat{border:0;border-top:1px solid #c79a3555}.client-strip{text-align:center}.footer{text-align:center}.footer-logo{margin-bottom:20px}.social{margin-top:15px}}@media(max-width:420px){.office-grid{grid-template-columns:1fr}.hero h1{font-size:2.5rem}}
-    
-	
-	
-/* ================================
-   PSA MODERN HERO
-================================ */
+
+/* =========================================
+   PSA LAW OFFICES - GLOBAL VARIABLES
+========================================= */
+
+:root {
+    --navy: #061d35;
+    --navy2: #0d2b49;
+    --gold: #c79a35;
+    --gold2: #e5bd61;
+    --ink: #10253f;
+    --ivory: #fbf8f1;
+    --muted: #667486;
+}
+
+/* =========================================
+   GLOBAL
+========================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+}
+
+h1, h2, h3, h4, .serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    background: var(--navy);
+    box-shadow: 0 4px 20px #061d3520;
+}
+
+.brand-logo {
+    width: 125px;
+    max-height: 64px;
+    object-fit: contain;
+}
+
+.nav-link {
+    color: #fff !important;
+    font-size: .9rem;
+}
+
+.nav-link:hover {
+    color: var(--gold2) !important;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.gold-btn {
+    background: linear-gradient(135deg, var(--gold2), var(--gold));
+    color: var(--navy);
+    font-weight: 700;
+    border: 0;
+    transition: .3s ease;
+}
+
+.gold-btn:hover {
+    background: var(--gold2);
+    color: var(--navy);
+}
+
+.outline-gold {
+    border: 1px solid var(--gold2) !important;
+    color: white !important;
+}
+
+.outline-gold:hover {
+    background: var(--gold) !important;
+    color: var(--navy) !important;
+}
+
+/* =========================================
+   HERO - GENERAL
+========================================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 0 48px;
+    background: linear-gradient(
+        115deg,
+        #fbf8f1 0%,
+        #fff 54%,
+        #f5ead1 100%
+    );
+}
+
+/* Decorative background only for normal hero */
+
+.hero:not(.hero-modern)::after {
+    content: '';
+    position: absolute;
+    right: -8%;
+    top: -15%;
+    width: 48%;
+    height: 120%;
+    background: linear-gradient(130deg, #e5bd6130, #fff0);
+    transform: skewX(-18deg);
+    pointer-events: none;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.4rem);
+    line-height: 1.04;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-copy {
+    max-width: 600px;
+    color: #516174;
+}
+
+/* =========================================
+   MODERN HERO
+========================================= */
 
 .hero-modern {
     position: relative;
@@ -16,9 +138,9 @@
         linear-gradient(
             90deg,
             rgba(255,255,255,1) 0%,
-            rgba(255,255,255,0.98) 30%,
-            rgba(255,255,255,0.85) 45%,
-            rgba(255,255,255,0.15) 72%,
+            rgba(255,255,255,.98) 30%,
+            rgba(255,255,255,.85) 45%,
+            rgba(255,255,255,.15) 72%,
             rgba(255,255,255,0) 100%
         ),
         url("assets/legal-hero.webp");
@@ -28,18 +150,28 @@
     background-repeat: no-repeat;
 }
 
+/* Keep hero content above decorative edges */
 
-/* Gold and navy curved bottom edge */
+.hero-modern > .container {
+    position: relative;
+    z-index: 4;
+}
+
+/* Navy curved bottom edge */
 
 .hero-modern::after {
     content: "";
     position: absolute;
     bottom: -1px;
     left: 0;
+    right: auto;
+    top: auto;
     width: 100%;
     height: 85px;
 
     background: #08243b;
+
+    transform: none;
 
     clip-path: polygon(
         0 78%,
@@ -53,12 +185,15 @@
     );
 
     z-index: 3;
+    pointer-events: none;
 }
+
+/* Golden curved border */
 
 .hero-modern::before {
     content: "";
     position: absolute;
-    bottom: 0px;
+    bottom: 0;
     left: 0;
     width: 100%;
     height: 45px;
@@ -84,22 +219,405 @@
     );
 
     z-index: 2;
+    pointer-events: none;
 }
 
-/* ================================
-   RESPONSIVE
-================================ */
+/* =========================================
+   PORTRAIT CARD
+========================================= */
+
+.portrait-card {
+    position: relative;
+    max-width: 420px;
+    margin: auto;
+    padding: 12px;
+
+    background: var(--navy);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+
+    box-shadow: 0 20px 40px #09264230;
+    overflow: hidden;
+}
+
+.portrait-card img {
+    display: block;
+    width: 100%;
+    height: 305px;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 4px;
+}
+
+.portrait-caption {
+    color: white;
+    padding: 15px 10px 4px;
+}
+
+.portrait-caption small {
+    color: var(--gold2);
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   STATISTICS
+========================================= */
+
+.stats {
+    background: var(--navy);
+    color: white;
+}
+
+.stat {
+    padding: 18px 10px;
+    border-right: 1px solid #c79a3555;
+}
+
+.stat strong {
+    color: var(--gold2);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+}
+
+.stat span {
+    display: block;
+    font-size: .72rem;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   CLIENT STRIP
+========================================= */
+
+.client-strip {
+    padding: 18px 0;
+    background: #fff;
+    border-bottom: 1px solid #e9e4da;
+}
+
+.client-pill {
+    display: inline-block;
+    border: 1px solid #e6dfd1;
+    border-radius: 40px;
+    padding: 8px 14px;
+    margin: 5px;
+    font-size: .76rem;
+    font-weight: 600;
+    background: #fff;
+}
+
+/* =========================================
+   COMMON SECTIONS
+========================================= */
+
+.section {
+    padding: 70px 0;
+}
+
+.practice-section {
+    background: #fff;
+}
+
+.practice-heading {
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: .72rem;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+}
+
+/* =========================================
+   PRACTICE AREAS
+========================================= */
+
+.practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.practice-card {
+    display: flex;
+    gap: 15px;
+    min-height: 150px;
+    padding: 20px;
+
+    border: 1px solid #e8dfcf;
+    border-radius: 12px;
+    background: linear-gradient(140deg, #fff, #fcfaf5);
+
+    transition: .25s;
+}
+
+.practice-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 25px #09264212;
+}
+
+.practice-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+    background: #f6edd9;
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.practice-card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.practice-card p {
+    font-size: .82rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.learn {
+    font-size: .7rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--navy);
+    letter-spacing: .5px;
+}
+
+.learn:hover {
+    color: var(--gold);
+}
+
+.practice-band {
+    padding: 55px 0;
+    background: #f6f7f9;
+}
+
+.also-covered {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.also-covered span {
+    border: 1px solid #ded8ca;
+    background: white;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+
+/* =========================================
+   THE FIRM
+========================================= */
+
+.firm {
+    background: var(--navy);
+    color: white;
+    padding: 65px 0;
+}
+
+.firm p {
+    color: #d2dbe4;
+}
+
+.firm-stat {
+    border-left: 1px solid #c79a3580;
+    padding: 15px;
+}
+
+.firm-stat i {
+    color: var(--gold2);
+    font-size: 1.7rem;
+}
+
+.firm-stat small {
+    display: block;
+    color: #dbe3eb;
+}
+
+/* =========================================
+   DISTINCTION
+========================================= */
+
+.distinction {
+    background: var(--ivory);
+}
+
+.dist-card {
+    border-top: 2px solid var(--gold);
+    padding: 18px 12px;
+}
+
+.dist-card i {
+    color: var(--gold);
+    font-size: 1.7rem;
+}
+
+.dist-card h3 {
+    font-size: 1.50rem;
+    margin-top: 12px;
+}
+
+.dist-card p {
+    font-size: .83rem;
+    color: var(--muted);
+}
+
+/* =========================================
+   OFFICE GRID
+========================================= */
+
+.office-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.office {
+    background: white;
+    border: 1px solid #e6e1d7;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: .8rem;
+}
+
+.office i {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+/* =========================================
+   CONTACT CTA
+========================================= */
+
+.cta {
+    background: linear-gradient(120deg, #061d35, #123756);
+    color: white;
+    padding: 55px 0;
+    position: relative;
+}
+
+.cta h2 {
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+}
+
+.cta h2 span {
+    color: var(--gold2);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background: #04172b;
+    color: #dce4ec;
+    padding: 55px 0 20px;
+}
+
+.footer h5 {
+    color: var(--gold2);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.footer a {
+    display: block;
+    color: #dce4ec;
+    text-decoration: none;
+    font-size: .85rem;
+    margin-bottom: 10px;
+}
+
+.footer a:hover {
+    color: var(--gold2);
+}
+
+.footer p {
+    font-size: .85rem;
+    color: #c7d0da;
+}
+
+.footer-logo {
+    width: 140px;
+    max-height: 95px;
+    object-fit: contain;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff30;
+    margin-top: 30px;
+    padding-top: 18px;
+    font-size: .75rem;
+}
+
+.social a {
+    display: inline-block;
+    margin-right: 10px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    text-align: center;
+    line-height: 33px;
+    color: var(--gold2);
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
 
 @media (max-width: 991px) {
+
+    .practice-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .office-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
 
     .hero-modern {
         min-height: 520px;
         background-position: 65% center;
     }
 
+    .portrait-card img {
+        height: 360px;
+    }
 }
 
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
 @media (max-width: 767px) {
+
+    .hero {
+        text-align: center;
+        padding: 45px 0;
+    }
 
     .hero-modern {
         min-height: 570px;
@@ -107,8 +625,8 @@
         background:
             linear-gradient(
                 90deg,
-                rgba(255,255,255,0.97),
-                rgba(255,255,255,0.88)
+                rgba(255,255,255,.97),
+                rgba(255,255,255,.88)
             ),
             url("assets/legal-hero.webp");
 
@@ -116,7 +634,13 @@
         background-position: 65% center;
     }
 
-   
+    .hero-copy {
+        margin: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
 
     .hero-modern::after {
         height: 55px;
@@ -125,5 +649,71 @@
     .hero-modern::before {
         height: 30px;
         bottom: 25px;
+    }
+
+    .portrait-card {
+        max-width: 340px;
+        margin-top: 35px;
+    }
+
+    .portrait-card img {
+        height: 340px;
+    }
+
+    .stat {
+        border: 0;
+        border-bottom: 1px solid #c79a3555;
+    }
+
+    .section {
+        padding: 48px 0;
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-card {
+        min-height: unset;
+    }
+
+    .office-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .firm-stat {
+        border: 0;
+        border-top: 1px solid #c79a3555;
+    }
+
+    .client-strip {
+        text-align: center;
+    }
+
+    .footer {
+        text-align: center;
+    }
+
+    .footer-logo {
+        margin-bottom: 20px;
+    }
+
+    .social {
+        margin-top: 15px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 420px) {
+
+    .office-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
     }
 }
