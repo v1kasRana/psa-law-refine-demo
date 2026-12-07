@@ -9,22 +9,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relative) => readFile(path.join(root, relative), "utf8");
 const publicRoutes = Object.keys(pageMeta);
 const pageFiles = [
-  ["src/pages/home.html.js", "/"],
-  ["src/pages/about.html.js", "/about-us"],
-  ["src/pages/practices.html.js", "/practice-areas"],
-  ["src/pages/contact.html.js", "/contact-us"]
+  ["src/pages/home.jsx", "/"],
+  ["src/pages/about.jsx", "/about-us"],
+  ["src/pages/practices.jsx", "/practice-areas"],
+  ["src/pages/contact.jsx", "/contact-us"]
 ];
 
 async function exists(relative) {
   try { await access(path.join(root, relative)); return true; }
   catch { return false; }
-}
-
-function parseMarkup(source) {
-  const marker = "export default ";
-  const index = source.indexOf(marker);
-  assert.notEqual(index, -1, "page file must export its markup string");
-  return JSON.parse(source.slice(index + marker.length).trim().replace(/;$/, ""));
 }
 
 test("all public routes have unique SEO titles and descriptions in requested ranges", () => {
@@ -58,7 +51,7 @@ test("robots.txt allows public crawling and references sitemap", async () => {
 
 test("all page images have alt text and existing local assets", async () => {
   for (const [file] of pageFiles) {
-    const markup = parseMarkup(await read(file));
+    const markup = await read(file);
     const images = [...markup.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
     for (const image of images) {
       assert.match(image, /\balt\s*=\s*["'][^"']*["']/i, `${file}: image needs alt text`);
@@ -76,14 +69,14 @@ test("internal routes and page fragments resolve", async () => {
   const routeIds = new Map();
   const pageMarkup = new Map();
   for (const [file, route] of pageFiles) {
-    const markup = parseMarkup(await read(file));
+    const markup = await read(file);
     pageMarkup.set(route, markup);
     routeIds.set(route, new Set([...markup.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1])));
   }
 
   const validStatic = new Set(["/sitemap.xml", "/robots.txt"]);
   for (const [route, markup] of pageMarkup) {
-    const hrefs = [...markup.matchAll(/\bhref=["']([^"']*)["']/g)].map((m) => m[1]);
+    const hrefs = [...markup.matchAll(/\b(?:href|to)=["']([^"']*)["']/g)].map((m) => m[1]);
     for (const href of hrefs) {
       assert.notEqual(href, "#", `${route}: empty anchor`);
       if (!href.startsWith("/") || href.startsWith("//")) continue;

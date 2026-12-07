@@ -30,11 +30,13 @@ export default function SmoothScroll({ children }) {
     };
   }, { dependencies: [], revertOnUpdate: true });
 
+  if (reduceMotion) return children;
+
   return (
     <ReactLenis
       root
       ref={lenisRef}
-      options={{ autoRaf: false, lerp: reduceMotion ? 1 : 0.1, smoothWheel: !reduceMotion }}
+      options={{ autoRaf: false, lerp: 0.1, smoothWheel: true }}
     >
       {children}
     </ReactLenis>

@@ -1,11 +1,10 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
-import HtmlPage from "./components/HtmlPage.jsx";
-import homeMarkup from "./pages/home.html.js";
-import aboutMarkup from "./pages/about.html.js";
-import practicesMarkup from "./pages/practices.html.js";
-import contactMarkup from "./pages/contact.html.js";
+import HomePage from "./pages/home.jsx";
+import AboutPage from "./pages/about.jsx";
+import PracticesPage from "./pages/practices.jsx";
+import ContactPage from "./pages/contact.jsx";
 import DisclaimerController from "./components/DisclaimerController.jsx";
 import PracticeFilterController from "./components/PracticeFilterController.jsx";
 import GlobalMotion from "./components/GlobalMotion.jsx";
@@ -18,11 +17,11 @@ import "./styles/motion.css";
 import "./styles/responsive-production.css";
 import "./styles/legal.css";
 
-const pageMarkup = {
-  "/": homeMarkup,
-  "/about-us": aboutMarkup,
-  "/practice-areas": practicesMarkup,
-  "/contact-us": contactMarkup
+const pageComponents = {
+  "/": HomePage,
+  "/about-us": AboutPage,
+  "/practice-areas": PracticesPage,
+  "/contact-us": ContactPage
 };
 
 export default function App() {
@@ -30,6 +29,7 @@ export default function App() {
   const path = location.pathname.replace(/\/+$/, "") || "/";
   const knownPage = Boolean(pageMeta[path]);
   const page = knownPage ? path : "/";
+  const PageComponent = pageComponents[path];
 
   useEffect(() => {
     document.body.dataset.page = knownPage ? (page.slice(1) || "home") : "not-found";
@@ -110,7 +110,7 @@ export default function App() {
         {knownPage && <script type="application/ld+json">{JSON.stringify(structuredData)}</script>}
       </Helmet>
       <GlobalMotion>
-        {knownPage && pageMarkup[path] && <HtmlPage markup={pageMarkup[path]} />}
+        {knownPage && PageComponent && <PageComponent />}
         {path === "/privacy-policy" && <PrivacyPolicy />}
         {path === "/terms" && <Terms />}
         {!knownPage && <NotFound />}
