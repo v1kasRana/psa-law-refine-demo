@@ -1,4 +1,3 @@
-import SpotlightCard from "../components/SpotlightCard.jsx";
 import SiteNavbar from "../components/SiteNavbar.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 
@@ -171,9 +170,6 @@ function PracticeSection({ id, number, title, description, areas, band = false }
               <div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-                <a className="learn" href={`/practice-areas#${id}`}>
-                  LEARN MORE →
-                </a>
               </div>
             </div>
           ))}
@@ -192,7 +188,7 @@ export default function Home() {
       <section className="hero hero-modern">
         <div className="container">
           <div className="row align-items-center g-5">
-            <div className="col-lg-7 position-relative">
+            <div className="col-lg-8 position-relative">
               <div className="eyebrow mb-3">
                 Expert Legal Representation &nbsp; • &nbsp; Since 2023
               </div>
@@ -210,10 +206,20 @@ export default function Home() {
                   Schedule Consultation
                 </a>
 
-                <a href="tel:+919968382293" className="btn btn-dark px-4">
+                <a href="tel:+918448609970" className="btn btn-dark px-4">
                   <i className="bi bi-telephone me-2"></i>
-                  Call +91 99683 82293
+                  Call +91 84486 09970
                 </a>
+              </div>
+            </div>
+            <div className="col-lg-4 d-none d-lg-block">
+              <div className="hero-trust-card">
+                <i className="bi bi-shield-check"></i>
+                <strong>Confidential Counsel</strong>
+                <p>
+                  Direct, considered guidance focused on your rights,
+                  objectives and next legal steps.
+                </p>
               </div>
             </div>
           </div>
@@ -233,6 +239,41 @@ export default function Home() {
               <div className="col-6 col-md-3 stat" key={label}>
                 <strong>{number}</strong>
                 <span>{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section process-section">
+        <div className="container">
+          <div className="row align-items-end mb-5 process-heading">
+            <div className="col-lg-7 process-heading-copy">
+              <div className="eyebrow">How We Work</div>
+              <h2 className="section-title mt-3">
+                Every Matter. <span>A Clear Path Forward.</span>
+              </h2>
+            </div>
+            <div className="col-lg-5">
+              <p className="text-secondary mb-0">
+                Every engagement begins with careful listening and ends with
+                a strategy that reflects your practical objectives.
+              </p>
+            </div>
+          </div>
+
+          <div className="row g-4">
+            {[
+              ["01", "Understand", "We listen to the facts, identify urgent issues and clarify your priorities."],
+              ["02", "Strategise", "We assess the legal position and map the strongest practical course forward."],
+              ["03", "Represent", "We prepare the matter diligently and advocate clearly at every stage."]
+            ].map(([number, title, copy]) => (
+              <div className="col-md-4" key={number}>
+                <article className="process-card">
+                  <span>{number}</span>
+                  <h3>{title}</h3>
+                  <p>{copy}</p>
+                </article>
               </div>
             ))}
           </div>
@@ -294,7 +335,7 @@ export default function Home() {
             <div className="col-lg-5">
               <div className="portrait-card">
                 <img
-                  src="/assets/pic2.webp"
+                  src="/assets/pic4.png"
                   alt="Founder and advocate portrait"
                 />
 

@@ -14,6 +14,7 @@ import "./styles/about.css";
 import "./styles/practices.css";
 import "./styles/contact.css";
 import "./styles/responsive-production.css";
+import "./styles/premium.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
