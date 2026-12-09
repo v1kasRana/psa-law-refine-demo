@@ -2,11 +2,13 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useLocation } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function GlobalMotion({ children }) {
   const scope = useRef(null);
+  const { pathname } = useLocation();
 
   useGSAP(() => {
     const root = scope.current;
@@ -40,32 +42,63 @@ export default function GlobalMotion({ children }) {
       root.addEventListener("pointermove", onPointerMove, { passive: true });
     }
 
+    let scrollHoverObserver;
+    const scrollHoverCards = [];
+    if (
+      window.matchMedia("(hover: none), (pointer: coarse)").matches &&
+      "IntersectionObserver" in window
+    ) {
+      scrollHoverCards.push(
+        ...root.querySelectorAll(
+          "h1, h2, h3, h4, p, strong, .stat strong, .process-card, .process-card span, .team-number, .pa-num, .practice-card, .dist-card, .office, .psa-people-card, .psa-team-card, .partner-card, .case-highlight-box, .testimonial-card, .office-card, .contact-info-item"
+        )
+      );
+      scrollHoverObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(({ target, isIntersecting }) => {
+            target.classList.toggle("is-scroll-active", isIntersecting);
+          });
+        },
+        { threshold: 0.55, rootMargin: "-10% 0px -10% 0px" }
+      );
+      scrollHoverCards.forEach((card) => scrollHoverObserver.observe(card));
+    }
+
     // Lightweight entrance and reveal animations are available on all devices.
-    const hero = root.querySelector(".hero");
+    const hero = root.querySelector(".hero, .legal-hero");
     if (hero) {
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro.fromTo(
-        hero.querySelectorAll("h1, .eyebrow, .hero-copy, .hero-actions, .hero-content > *"),
+        hero.querySelectorAll(
+          "h1, h2, p, .eyebrow, .contact-label, .hero-copy, .contact-description, .hero-actions, .contact-trust, .hero-content > *"
+        ),
         { y: 24, autoAlpha: 0 },
         { y: 0, autoAlpha: 1, duration: 0.75, stagger: 0.09, clearProps: "all" }
       );
     }
 
-    gsap.utils.toArray(
-      ".section, .stats, .practice-card, .dist-card, .office, .cta", root
-    ).forEach((element) => {
+    root.querySelectorAll(
+      "section:not(.hero):not(.legal-hero), footer, .not-found-page"
+    ).forEach((section) => {
+      const content = section.querySelectorAll(
+        "h2, h3, h4, p, strong, .stat strong, .process-card span, .team-number, .pa-num"
+      );
+      if (!content.length) return;
+
       gsap.fromTo(
-        element,
-        { y: 22, autoAlpha: 0 },
+        content,
+        { y: 18, autoAlpha: 0, scale: 0.98 },
         {
           y: 0,
           autoAlpha: 1,
+          scale: 1,
           duration: 0.65,
+          stagger: 0.045,
           ease: "power2.out",
           clearProps: "all",
           scrollTrigger: {
-            trigger: element,
-            start: "top 88%",
+            trigger: section,
+            start: "top 84%",
             once: true,
           },
         }
@@ -116,11 +149,13 @@ export default function GlobalMotion({ children }) {
     return () => {
       root.removeEventListener("pointermove", onPointerMove);
       if (pointerFrame) window.cancelAnimationFrame(pointerFrame);
+      scrollHoverObserver?.disconnect();
+      scrollHoverCards.forEach((card) => card.classList.remove("is-scroll-active"));
       toggler?.removeEventListener("click", onToggle);
       desktopCleanups.forEach((cleanup) => cleanup());
       mm.revert();
     };
-  }, { scope, dependencies: [], revertOnUpdate: true });
+  }, { scope, dependencies: [pathname], revertOnUpdate: true });
 
   return (
     <div ref={scope} className="site-motion-scope">

@@ -64,7 +64,7 @@ const teamMembers = [
   {
     name: "Adv. Prabhjot Singh",
     role: "FOUNDING PARTNER",
-    image: "/assets/advocate-portrait.webp",
+    image: "/assets/pic2.png",
     description:
       "Adv. Prabhjot Singh founded PSA Law Offices and supports clients across the firm's corporate, criminal defence, and civil practice areas.",
     areas: ["Corporate Law", "Criminal Defense", "Civil Litigation"]
@@ -72,7 +72,7 @@ const teamMembers = [
   {
     name: "Adv. Sahajpal Singh",
     role: "SENIOR ASSOCIATE",
-    image: "/assets/advocate-portrait.webp",
+    image: "/assets/pic3.png",
     description:
       "Adv. Sahajpal Singh supports clients in civil litigation and real estate matters.",
     areas: ["Civil Litigation", "Real Estate"]
@@ -80,7 +80,7 @@ const teamMembers = [
   {
     name: "Adv. Prabhjot Singh",
     role: "ASSOCIATE — FAMILY LAW",
-    image: "/assets/pic2.webp",
+    image: "/assets/pic4.png",
     description:
       "Adv. Prabhjot Singh assists clients with family law matters, including matrimonial, custody, and succession enquiries.",
     areas: ["Family Law"]
@@ -142,10 +142,10 @@ export default function AboutPage() {
               <div className="col-lg-5">
                 <div className="portrait-card">
                   <img
-                    src="/assets/pic2.webp"
+                    src="/assets/pic2.png"
                     alt="Founder and advocate Prabhjot Singh"
-                    width="329"
-                    height="230"
+                    width="1086"
+                    height="1448"
                     decoding="async"
                     loading="lazy"
                   />

@@ -80,21 +80,18 @@ export default function SiteFooter() {
             </div>
           </div>
 
-          <div className="footer-bottom d-flex flex-wrap justify-content-between gap-2">
-            <span>
+          <div className="footer-bottom">
+            <span className="footer-copyright">
               © 2026 PSA Law Offices — Advocates, Solicitors &amp;
               Consultants. All rights reserved.
             </span>
 
-            <span>
+            <nav className="footer-legal-links" aria-label="Legal information">
               <Link className="d-inline" to="/terms#bar-council-disclaimer">Bar Council Disclaimer</Link>
-              {" | "}
               <Link className="d-inline" to="/privacy-policy">Privacy Policy</Link>
-              {" | "}
               <Link className="d-inline" to="/terms">Terms of Use</Link>
-              {" | "}
               <a className="d-inline" href="/sitemap.xml">Sitemap</a>
-            </span>
+            </nav>
           </div>
         </div>
       </footer>
