@@ -32,6 +32,9 @@ export default function CookieConsent() {
     <>
       {visible && (
         <aside className="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title">
+          <div className="cookie-mark" aria-hidden="true">
+            <i className="bi bi-shield-lock"></i>
+          </div>
           <div className="cookie-copy">
             <strong id="cookie-title">Your privacy choices</strong>
             <p>We use essential browser storage for site functionality. Optional Google Analytics is loaded only if you accept analytics.</p>

@@ -1,4 +1,4 @@
-import "dotenv/config";
+import dotenv from "dotenv";
 import express from "express";
 import { rateLimit } from "express-rate-limit";
 import helmet from "helmet";
@@ -10,6 +10,7 @@ import { pageMeta, siteConfig } from "../src/data/siteData.js";
 import { validateContactPayload } from "./contactValidation.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 const app = express();
 const PORT = Number(process.env.PORT || 5000);
 const dist = path.resolve(__dirname, "../dist");
