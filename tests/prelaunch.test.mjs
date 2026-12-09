@@ -11,6 +11,7 @@ const publicRoutes = Object.keys(pageMeta);
 const pageFiles = [
   ["src/pages/home.jsx", "/"],
   ["src/pages/about.jsx", "/about-us"],
+  ["src/pages/team.jsx", "/team"],
   ["src/pages/practices.jsx", "/practice-areas"],
   ["src/pages/contact.jsx", "/contact-us"]
 ];
@@ -35,7 +36,7 @@ test("all public routes have unique SEO titles and descriptions in requested ran
   assert.ok(siteConfig.website.startsWith("https://"), "canonical website must use HTTPS");
 });
 
-test("sitemap contains exactly the six public routes", async () => {
+test("sitemap contains exactly the public routes", async () => {
   const xml = await read("public/sitemap.xml");
   const locations = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   const sitemapRoutes = locations.map((url) => url.replace(siteConfig.website, "") || "/");
@@ -47,6 +48,15 @@ test("robots.txt allows public crawling and references sitemap", async () => {
   assert.match(robots, /User-agent:\s*\*/);
   assert.match(robots, /Allow:\s*\//);
   assert.match(robots, new RegExp(`Sitemap:\\s*${siteConfig.website.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\/sitemap\\.xml`));
+});
+
+test("team section is on its own page and linked from the navbar", async () => {
+  const about = await read("src/pages/about.jsx");
+  const team = await read("src/pages/team.jsx");
+  const navbar = await read("src/components/SiteNavbar.jsx");
+  assert.doesNotMatch(about, /psa-people-section/);
+  assert.match(team, /psa-people-section/);
+  assert.match(navbar, /to="\/team">THE TEAM<\/NavLink>/);
 });
 
 test("all page images have alt text and existing local assets", async () => {

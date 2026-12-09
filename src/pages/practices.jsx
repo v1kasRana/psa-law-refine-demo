@@ -10,7 +10,7 @@ export default function PracticesPage() {
       <SiteNavbar />
       <main id="practice-areas-wrapper">
         <section className="hero hero-modern contact-hero">
-          <div className="container py-lg-5">
+          <div className="container">
             <div className="row align-items-center g-5">
               <div className="col-lg-7">
                 <span className="eyebrow">{"LEGAL EXPERTISE"}</span>

@@ -2,12 +2,12 @@ import { Link, NavLink } from "react-router-dom";
 
 export default function SiteNavbar() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark sticky-top">
+    <nav className="navbar navbar-expand-lg navbar-light sticky-top">
       <div className="container">
         <Link className="navbar-brand" to="/">
           <img
             className="brand-logo"
-            src="/assets/psa-logo.webp"
+            src="/assets/psa_log_removebg.png"
             alt="PSA Law Offices"
             width="1619"
             height="971"
@@ -66,6 +66,9 @@ export default function SiteNavbar() {
             </li> */}
             <li className="nav-item">
               <NavLink className="nav-link" to="/about-us">About Us</NavLink>
+            </li>
+            <li className="nav-item">
+              <NavLink className="nav-link" to="/team">THE TEAM</NavLink>
             </li>
             <li className="nav-item">
               <NavLink className="nav-link" to="/contact-us">Contact</NavLink>

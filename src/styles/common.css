@@ -35,9 +35,9 @@ h1, h2, h3, h4, .serif {
 ========================================= */
 
 .navbar {
-    background: var(--navy);
-    border-bottom: 1px solid var(--navy2);
-    box-shadow: 0 4px 20px rgba(6, 29, 53, 0.16);
+    background: #fff;
+    border-bottom: 1px solid rgba(6, 29, 53, 0.12);
+    box-shadow: 0 4px 20px rgba(6, 29, 53, 0.08);
 }
 
 .navbar-nav .nav-link {
@@ -69,20 +69,24 @@ h1, h2, h3, h4, .serif {
 .navbar-collapse.show {
     margin-top: 8px;
     padding: 10px 12px 16px;
-    border: 1px solid var(--navy2);
+    border: 1px solid rgba(6, 29, 53, 0.12);
     border-radius: 12px;
-    background: var(--navy);
-    box-shadow: 0 18px 36px rgba(6, 29, 53, 0.22);
+    background: #fff;
+    box-shadow: 0 18px 36px rgba(6, 29, 53, 0.12);
 }
 
 .brand-logo {
-    width: 125px;
-    max-height: 64px;
+    width: 150px;
+    max-height: 72px;
     object-fit: contain;
 }
 
+.navbar .navbar-brand {
+    margin-left: -90px;
+}
+
 .nav-link {
-    color: #fff !important;
+    color: var(--navy) !important;
     font-size: .9rem;
 }
 

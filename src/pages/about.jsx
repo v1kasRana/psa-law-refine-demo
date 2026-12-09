@@ -60,41 +60,6 @@ const practiceStrengths = [
   }
 ];
 
-const teamMembers = [
-  {
-    name: "Adv. Prabhjot Singh",
-    role: "FOUNDING PARTNER",
-    image: "/assets/pic2.png",
-    description:
-      "Adv. Prabhjot Singh founded PSA Law Offices and supports clients across the firm's corporate, criminal defence, and civil practice areas.",
-    areas: ["Corporate Law", "Criminal Defense", "Civil Litigation"]
-  },
-  {
-    name: "Adv. Sahajpal Singh",
-    role: "SENIOR ASSOCIATE",
-    image: "/assets/pic3.png",
-    description:
-      "Adv. Sahajpal Singh supports clients in civil litigation and real estate matters.",
-    areas: ["Civil Litigation", "Real Estate"]
-  },
-  {
-    name: "Adv. Prabhjot Singh",
-    role: "ASSOCIATE — FAMILY LAW",
-    image: "/assets/pic4.png",
-    description:
-      "Adv. Prabhjot Singh assists clients with family law matters, including matrimonial, custody, and succession enquiries.",
-    areas: ["Family Law"]
-  },
-  {
-    name: "Adv. Harsdeep Singh",
-    role: "ASSOCIATE — INTELLECTUAL PROPERTY",
-    image: "/assets/advocate-portrait.webp",
-    description:
-      "Adv. Harsdeep Singh supports clients with trademark, copyright, and intellectual property enquiries.",
-    areas: ["Intellectual Property"]
-  }
-];
-
 export default function AboutPage() {
   return (
     <>
@@ -223,44 +188,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="psa-who mt-5">
-          <div className="container">
-            <div className="text-center mb-5">
-              <div className="eyebrow">Who We Are</div>
-              <h2 className="mt-3">A Legal Partner You Can Trust</h2>
-              <div className="gold-line mx-auto"></div>
-            </div>
-
-            <div className="row g-5">
-              <div className="col-lg-6">
-                <div className="psa-who-card">
-                  <h3>Litigation</h3>
-                  <p className="text-secondary">
-                    We represent clients across civil and criminal litigation,
-                    with particular depth in corporate disputes. Our practice
-                    covers Suits for Injunctions, Damages, Defamation, and
-                    Recovery; Criminal matters; Arbitration; Tax Disputes;
-                    Intellectual Property Infringement; Banking issues;
-                    Consumer disputes; and other commercial litigation.
-                  </p>
-                </div>
-              </div>
-              <div className="col-lg-6">
-                <div className="psa-who-card">
-                  <h3>Transactional &amp; Advisory</h3>
-                  <p className="text-secondary">
-                    Beyond the courtroom, we assist clients with drafting and
-                    vetting commercial contracts, licensing support, corporate
-                    policies, and legal opinions. Our transactional practice
-                    handles end-to-end corporate needs — from incorporation to
-                    the dissolution of firms, companies, trusts, and societies.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="firm psa-team mt-5">
           <div className="container">
             <div className="row align-items-end mb-5">
@@ -299,47 +226,44 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="psa-people-section">
+        <section className="psa-who mt-5">
           <div className="container">
-            <div className="mb-5">
-              <div className="eyebrow">Our People</div>
-              <h2 className="section-title">The Team</h2>
-              <div className="gold-line"></div>
-              <p className="psa-people-subtitle">
-                A focused group of advocates with deep expertise across
-                practice areas.
-              </p>
+            <div className="text-center mb-5">
+              <div className="eyebrow">Who We Are</div>
+              <h2 className="mt-3">A Legal Partner You Can Trust</h2>
+              <div className="gold-line mx-auto"></div>
             </div>
 
-            <div className="row g-4 psa-people-grid">
-              {teamMembers.map(({ name, role, image, description, areas }) => (
-                <div className="col-md-6 col-lg-3" key={role}>
-                  <article className="psa-people-card">
-                    <div className="psa-people-avatar">
-                      <span>
-                        <img
-                          src={image}
-                          alt="Portrait of an advocate"
-                          loading="lazy"
-                        />
-                      </span>
-                    </div>
-                    <div className="psa-people-content">
-                      <h3>{name}</h3>
-                      <div className="psa-people-role">{role}</div>
-                      <p>{description}</p>
-                      <div className="psa-people-tags">
-                        {areas.map((area) => (
-                          <span key={area}>{area}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </article>
+            <div className="row g-5">
+              <div className="col-lg-6">
+                <div className="psa-who-card">
+                  <h3>Litigation</h3>
+                  <p className="text-secondary">
+                    We represent clients across civil and criminal litigation,
+                    with particular depth in corporate disputes. Our practice
+                    covers Suits for Injunctions, Damages, Defamation, and
+                    Recovery; Criminal matters; Arbitration; Tax Disputes;
+                    Intellectual Property Infringement; Banking issues;
+                    Consumer disputes; and other commercial litigation.
+                  </p>
                 </div>
-              ))}
+              </div>
+              <div className="col-lg-6">
+                <div className="psa-who-card">
+                  <h3>Transactional &amp; Advisory</h3>
+                  <p className="text-secondary">
+                    Beyond the courtroom, we assist clients with drafting and
+                    vetting commercial contracts, licensing support, corporate
+                    policies, and legal opinions. Our transactional practice
+                    handles end-to-end corporate needs — from incorporation to
+                    the dissolution of firms, companies, trusts, and societies.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
+
       </main>
       <SiteFooter />
     </>

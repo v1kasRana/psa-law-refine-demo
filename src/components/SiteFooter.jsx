@@ -43,7 +43,7 @@ export default function SiteFooter() {
               <h5>Explore</h5>
               <Link to="/about-us">About Us</Link>
               <Link to="/practice-areas">Practice Areas</Link>
-              <Link to="/about-us">The Team</Link>
+              <Link to="/team">The Team</Link>
               <span aria-disabled="true" title="Insights section not published">Insights &amp; Updates</span>
             </div>
 

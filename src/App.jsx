@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
 import HomePage from "./pages/home.jsx";
 import AboutPage from "./pages/about.jsx";
+import TeamPage from "./pages/team.jsx";
 import PracticesPage from "./pages/practices.jsx";
 import ContactPage from "./pages/contact.jsx";
 import DisclaimerController from "./components/DisclaimerController.jsx";
@@ -20,6 +21,7 @@ import "./styles/legal.css";
 const pageComponents = {
   "/": HomePage,
   "/about-us": AboutPage,
+  "/team": TeamPage,
   "/practice-areas": PracticesPage,
   "/contact-us": ContactPage
 };

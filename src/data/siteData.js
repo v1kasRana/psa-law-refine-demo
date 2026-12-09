@@ -135,6 +135,11 @@ export const pageMeta = {
     "description": "Discover PSA Law Offices, our advocates, professional values and approach to legal representation. Learn how our firm supports clients throughout India.",
     "image": "/assets/og-psa-law.jpg"
   },
+  "/team": {
+    "title": "Meet the PSA Law Offices Team | Advocates in India",
+    "description": "Meet the advocates at PSA Law Offices and learn about their experience across corporate, civil, criminal, family, real estate and intellectual property matters.",
+    "image": "/assets/og-psa-law.jpg"
+  },
   "/practice-areas": {
     "title": "Our Legal Practice Areas | PSA Law Offices in India",
     "description": "Explore PSA Law Offices services in corporate law, civil litigation, family matters, real estate, criminal defence and intellectual property across India.",
