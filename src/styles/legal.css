@@ -1,6 +1,6 @@
 /* Legal, consent and launch-accessibility styles */
 .legal-page { background: #fff; color: var(--ink); }
-.legal-hero { padding: clamp(64px, 9vw, 112px) 0 52px; background: linear-gradient(120deg, var(--ivory), #fff 60%, #e7f0eb); }
+.legal-hero { padding: clamp(64px, 9vw, 112px) 0 52px; background: linear-gradient(120deg, var(--ivory), #fff 60%, #e7eef5); }
 .legal-hero h1 { color: var(--navy); font: 600 clamp(2.4rem, 5vw, 4rem)/1.1 "Playfair Display", Georgia, serif; margin: 14px 0; }
 .legal-hero p { max-width: 760px; color: #4f5d6d; font-size: 1.05rem; line-height: 1.75; }
 .legal-updated { font-size: .85rem !important; color: #596675 !important; }
@@ -25,11 +25,11 @@
   margin: auto;
   padding: 22px 24px;
   color: var(--navy);
-  border: 1px solid rgba(6, 59, 45, 0.14);
+  border: 1px solid rgba(6, 29, 53, 0.14);
   border-left: 4px solid var(--gold);
   border-radius: 8px;
   background: linear-gradient(120deg, #fff, #f1f3f1);
-  box-shadow: 0 22px 60px rgba(4, 41, 31, 0.2);
+  box-shadow: 0 22px 60px rgba(6, 29, 53, 0.2);
 }
 .cookie-mark {
   display: grid;
@@ -71,14 +71,14 @@
   border-radius: 999px !important;
   background: #fff;
   color: var(--navy);
-  box-shadow: 0 3px 10px rgba(6, 59, 45, 0.1);
+  box-shadow: 0 3px 10px rgba(6, 29, 53, 0.1);
 }
 .cookie-reject:hover,
 .cookie-reject:focus-visible {
   border-color: var(--navy);
   background: var(--navy);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(6, 59, 45, 0.22);
+  box-shadow: 0 6px 16px rgba(6, 29, 53, 0.22);
 }
 .cookie-settings {
   position: fixed;
@@ -94,7 +94,7 @@
   font-size: .75rem;
   font-weight: 600;
   letter-spacing: .03em;
-  box-shadow: 0 8px 24px rgba(6, 59, 45, 0.24);
+  box-shadow: 0 8px 24px rgba(6, 29, 53, 0.24);
   transition: background .2s ease, transform .2s ease;
 }
 .cookie-settings:hover { transform: translateY(-2px); background: var(--navy2); }
